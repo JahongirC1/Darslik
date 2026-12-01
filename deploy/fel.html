@@ -784,6 +784,14 @@ const BREND = {
    ============================================================ */
 const YANGILIKLAR = [
   {
+    id: '2026-12-01',
+    sana: '1-dekabr, 2026',
+    bandlar: [
+      { tur: 'funksiya',
+        matn: '🧩 Grammatika o‘yinlari: bosh sahifadagi yangi tugma orqali arab tili qoidalarini o‘yin shaklida mustahkamlang — do‘stlar bilan kod orqali yoki yakka mashq. Ilovaning o‘zida ochiladi.' }
+    ]
+  },
+  {
     id: '2026-11-16',
     sana: '16-noyabr, 2026',
     bandlar: [
@@ -947,7 +955,7 @@ const YANGILIKLAR = [
   if (q.get('dev') === 'off')   { try { localStorage.removeItem(DKEY); } catch (e) {} }
   window.AU_DEV = (function () { try { return localStorage.getItem(DKEY) === '1'; } catch (e) { return false; } })();
   // build.py qo'yadi — sahifa mazmunidan olingan iz (versiya.json bilan solishtiriladi)
-  window.AU_VERSIYA = '7ab91d19bf';
+  window.AU_VERSIYA = 'b60f6e0982';
 
   /* ---------- foydalanuvchi ---------- */
   function getUser() { try { return JSON.parse(localStorage.getItem(UKEY) || 'null'); } catch (e) { return null; } }

@@ -132,6 +132,15 @@ mark{background:var(--amber-soft);color:var(--amber);padding:0 2px;border-radius
 .wl-item .ar{font-size:25px;text-align:right;padding-right:14px}
 .wl-item .uz{font-size:15px;font-weight:600;text-align:left;color:var(--ink);padding-left:14px}
 .ml-karta{margin-top:16px;margin-bottom:0}
+#gramKarta{margin-top:10px}
+/* «Grammatika o'yinlari» — grammatikoyin.pages.dev ilova ichida (to'liq ekran) */
+.gram-oyna{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;background:var(--paper,#fff)}
+.gram-oyna.och{display:flex}
+.gram-bosh{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--card);border-bottom:1px solid var(--line);color:var(--ink)}
+.gram-bosh button,.gram-bosh a{border:0;background:none;color:var(--t);font-family:inherit;font-size:15px;font-weight:800;padding:8px 6px;cursor:pointer;text-decoration:none}
+.gram-bosh b{flex:1;text-align:center;font-size:15px}
+.gram-oyna iframe{flex:1;width:100%;border:0;background:#fff}
+.gram-yukl{position:absolute;inset:60px 0 0;display:grid;place-items:center;color:var(--ink-soft,#888);font-weight:700;pointer-events:none}
 .ml-top-qosh{display:block;margin:16px auto 0;padding:11px 16px;border:1.5px dashed var(--t-matn);border-radius:13px;background:none;color:var(--t-matn);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
 #mlList .wl-item{cursor:pointer;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
 #mlList .wl-item:active{background:var(--amber-soft)}
@@ -634,6 +643,8 @@ mark{background:var(--amber-soft);color:var(--amber);padding:0 2px;border-radius
     <div id="qismList">
       <button class="mt-top ml-karta" id="mlKarta" onclick="openLugatim()">
         <div class="ik">📒</div><div><b>Mening lug‘atim</b><span class="iz" id="mlKartaIz">O‘zingiz so‘z qo‘shing — test va flashcard qiling</span></div><span class="ozg">›</span></button>
+      <button class="mt-top ml-karta" id="gramKarta" onclick="auGramOch()">
+        <div class="ik">🧩</div><div><b>Grammatika o‘yinlari</b><span class="iz">Arab tili qoidalarini o‘yin orqali mustahkamlang</span></div><span class="ozg">›</span></button>
       <div class="sec-title">Kitob qismlari</div>
       <div class="qism-grid" id="qismGrid"></div>
     </div>
@@ -928,6 +939,14 @@ const BREND = {
    ============================================================ */
 const YANGILIKLAR = [
   {
+    id: '2026-12-01',
+    sana: '1-dekabr, 2026',
+    bandlar: [
+      { tur: 'funksiya',
+        matn: '🧩 Grammatika o‘yinlari: bosh sahifadagi yangi tugma orqali arab tili qoidalarini o‘yin shaklida mustahkamlang — do‘stlar bilan kod orqali yoki yakka mashq. Ilovaning o‘zida ochiladi.' }
+    ]
+  },
+  {
     id: '2026-11-16',
     sana: '16-noyabr, 2026',
     bandlar: [
@@ -1091,7 +1110,7 @@ const YANGILIKLAR = [
   if (q.get('dev') === 'off')   { try { localStorage.removeItem(DKEY); } catch (e) {} }
   window.AU_DEV = (function () { try { return localStorage.getItem(DKEY) === '1'; } catch (e) { return false; } })();
   // build.py qo'yadi — sahifa mazmunidan olingan iz (versiya.json bilan solishtiriladi)
-  window.AU_VERSIYA = '7ab91d19bf';
+  window.AU_VERSIYA = 'b60f6e0982';
 
   /* ---------- foydalanuvchi ---------- */
   function getUser() { try { return JSON.parse(localStorage.getItem(UKEY) || 'null'); } catch (e) { return null; } }
@@ -11934,6 +11953,40 @@ var Lugatim = (function () {
     },
     _sinxron: sinxron
   };
+})();
+</script>
+<!-- ============ GRAMMATIKA O'YINLARI (boshqa sayt — ilova ichida ochiladi) ============ -->
+<div class="gram-oyna" id="gramOyna" role="dialog" aria-label="Grammatika o‘yinlari">
+  <div class="gram-bosh">
+    <button type="button" onclick="auGramYop()">‹ Orqaga</button>
+    <b>Grammatika o‘yinlari</b>
+    <a href="https://grammatikoyin.pages.dev" target="_blank" rel="noopener" title="Alohida oynada ochish">↗</a>
+  </div>
+  <div class="gram-yukl" id="gramYukl">Yuklanmoqda…</div>
+</div>
+<script>
+/* «Grammatika o'yinlari»: https://grammatikoyin.pages.dev ni iframe'da ochadi.
+   Birinchi ochilganda yuklanadi, yopilganda o'chirilmaydi — qaytib kirsa
+   o'yin o'sha joyidan davom etadi. Telefonning «orqaga» tugmasi oynani yopadi. */
+(function () {
+  const URL_ = 'https://grammatikoyin.pages.dev/';
+  const oyna = document.getElementById('gramOyna');
+  let tarixda = false;
+  window.auGramOch = function () {
+    if (!oyna.querySelector('iframe')) {
+      const f = document.createElement('iframe');
+      f.src = URL_; f.title = 'Grammatika o‘yinlari';
+      f.allow = 'autoplay; fullscreen; clipboard-write; web-share; vibrate';
+      f.setAttribute('allowfullscreen', '');
+      f.onload = () => { const y = document.getElementById('gramYukl'); if (y) y.remove(); };
+      oyna.appendChild(f);
+    }
+    oyna.classList.add('och'); document.documentElement.style.overflow = 'hidden';
+    try { history.pushState({ gram: 1 }, ''); tarixda = true; } catch (e) {}
+  };
+  function yop() { oyna.classList.remove('och'); document.documentElement.style.overflow = ''; }
+  window.auGramYop = function () { if (tarixda) { tarixda = false; history.back(); } else yop(); };
+  window.addEventListener('popstate', () => { if (oyna.classList.contains('och')) { tarixda = false; yop(); } });
 })();
 </script>
 </body>
