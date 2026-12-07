@@ -28,6 +28,7 @@ Arab tili lug'ati va mashqlari sayti. Egasi bilan muloqot **o'zbek tilida**.
 - **Mening lug'atim:** so'zlar `localStorage` `au_lugatim_v1` + zaxira `shaxsiy_lugat` (tel bo'yicha). Mashqlar `MANBA.tur === 'shaxsiy'`; natijasi reytingga yuborilmaydi.
 - **So'z taklifi:** `soz_taklif` jadvali → admin «So‘z takliflari» tabi → qabul qilinsa `lugat:yamoq.qosh` ga qo'shiladi.
 - **Grammatika o'yinlari:** bosh sahifadagi `#gramKarta` → `auGramOch()` alohida saytni (`https://grammatikoyin.pages.dev`) to'liq ekranli iframe'da (`#gramOyna`) ochadi; yopilganda iframe saqlanadi, telefonning «orqaga» tugmasi yopadi (`history.pushState`). Test: `tools/gram-ui.js`.
+- **Kitobdagi gaplar («💬 Gaplar»):** `deploy/gaplar.js` (alohida fayl, `index.html` uni `gaplar.js?v=<AU_VERSIYA>` qilib yuklaydi; zip ro'yxatida bor). `GAPLAR[qism] = [{n, ar, uz}]` — `ar` kitobdagidek harakatsiz, `uz` egasi beradi. Mashqlar: `tuzish`, `boshjoy`, `tarjima`, `tf` (oxirgi ikkisi `uz` bo'lgan gaplar uchun). O'xshash variantlar avtomatik (`oxshash`, `variantlar`): so'z shakli bo'yicha, bir so'zning boshqa shakli va atoqli otlar (`NOMLAR`) olinmaydi. Natija `localStorage` `au_gaplar_v1` da, reytingga yuborilmaydi. Hozircha faqat 20-qism. Test: `tools/gaplar-ui.js`.
 - **Universitet taklifi / ustozlik so'rovi:** `universitetlar`, `ustoz_sorov` jadvallari, admin tasdiqlaydi.
 
 ## Har o'zgarishdan keyin

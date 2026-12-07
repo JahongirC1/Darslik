@@ -668,6 +668,8 @@ mark{background:var(--amber-soft);color:var(--amber);padding:0 2px;border-radius
     <button class="mt-top" id="qismErrBtn" onclick="openMashq({tur:'xatolar',qism:curQism})" style="display:none;margin-top:6px">
       <div class="ik" style="background:var(--red-soft)">✵</div>
       <div><b>Xatolar ustida ishlash</b><span class="iz" id="qismErrBadge"></span></div><span class="ozg">›</span></button>
+    <button class="mt-top" id="qGapBtn" onclick="auGaplarOch()" style="display:none;margin-top:10px">
+      <div class="ik">💬</div><div><b>Gaplar</b><span class="iz" id="qGapIz"></span></div><span class="ozg">›</span></button>
     <div id="lugatList"></div>
   </div>
 </div>
@@ -939,6 +941,14 @@ const BREND = {
    ============================================================ */
 const YANGILIKLAR = [
   {
+    id: '2026-12-07',
+    sana: '7-dekabr, 2026',
+    bandlar: [
+      { tur: 'funksiya',
+        matn: '💬 Kitobdagi gaplar: 20-qismda «Gaplar» bo‘limi — kitob gaplaridan gap tuzish (so‘zlarni tartibga qo‘yish) va bo‘sh joyni o‘xshash so‘zlardan to‘ldirish mashqlari.' }
+    ]
+  },
+  {
     id: '2026-12-01',
     sana: '1-dekabr, 2026',
     bandlar: [
@@ -1110,7 +1120,7 @@ const YANGILIKLAR = [
   if (q.get('dev') === 'off')   { try { localStorage.removeItem(DKEY); } catch (e) {} }
   window.AU_DEV = (function () { try { return localStorage.getItem(DKEY) === '1'; } catch (e) { return false; } })();
   // build.py qo'yadi — sahifa mazmunidan olingan iz (versiya.json bilan solishtiriladi)
-  window.AU_VERSIYA = 'b60f6e0982';
+  window.AU_VERSIYA = '4dbfaa4ad3';
 
   /* ---------- foydalanuvchi ---------- */
   function getUser() { try { return JSON.parse(localStorage.getItem(UKEY) || 'null'); } catch (e) { return null; } }
@@ -8892,6 +8902,7 @@ function openQism(i){
   }
   openLugat();
   updateQismErrBtn();
+  if (window.auGaplarKarta) auGaplarKarta();
   go('qism');
 }
 function openLugat(){
@@ -11955,6 +11966,8 @@ var Lugatim = (function () {
   };
 })();
 </script>
+<!-- kitobdagi gaplar mashqlari (alohida fayl, versiya bilan — eski nusxa keshdan olinmasin) -->
+<script>(function () { var s = document.createElement('script'); s.src = 'gaplar.js?v=' + (window.AU_VERSIYA || ''); document.body.appendChild(s); })();</script>
 <!-- ============ GRAMMATIKA O'YINLARI (boshqa sayt — ilova ichida ochiladi) ============ -->
 <div class="gram-oyna" id="gramOyna" role="dialog" aria-label="Grammatika o‘yinlari">
   <div class="gram-bosh">

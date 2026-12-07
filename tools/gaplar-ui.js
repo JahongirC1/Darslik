@@ -1,0 +1,132 @@
+/* «💬 Gaplar» — kitobdagi gaplar bo'yicha mashqlar, brauzerda boshidan oxirigacha.
+   Ishlatish: node tools/gaplar-ui.js [rasmlar-papkasi]                       */
+const path = require('path'), { execSync } = require('child_process');
+const { chromium } = require(path.join(execSync('npm root -g').toString().trim(), 'playwright'));
+const { ishgaTushir, sqliteD1 } = require('./emul.js');
+const OUT = process.argv[2];
+let xato = 0;
+const ok = (n, v) => { if (!v) xato++; console.log((v ? '  ✓ ' : '  ✗ ') + n); };
+const rasm = async (p, n) => { if (OUT) { await p.waitForTimeout(300); await p.screenshot({ path: path.join(OUT, n) }); } };
+(async () => {
+  const s = await ishgaTushir({ env: { BAZA: sqliteD1(), KABINET_PAROL: 'Bosh-Parol-2026' } });
+  const b = await chromium.launch();
+  const jx = [];
+  const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  p.on('pageerror', e => jx.push(e.message)); p.on('dialog', d => d.accept());
+  await p.addInitScript(() => {
+    localStorage.setItem('au_user_v1', JSON.stringify({ ism: 'Ali', familiya: 'Valiyev', tel: '+998901000001', sana: '2026-09-01' }));
+    localStorage.setItem('au_ruxsat_v1', JSON.stringify({ tel: '+998901000001', ruxsat: true, tur: 'tolov' }));
+    localStorage.setItem('au_yangilik_v1', '9999-99-99');
+  });
+  await p.goto(s.url + 'index.html');
+  await p.waitForFunction(() => window.GAPLAR && window.auGaplarIch);
+
+  console.log('Ma’lumot va variantlar:');
+  const m = await p.evaluate(() => {
+    const I = window.auGaplarIch, r = GAPLAR[20];
+    const nlar = r.map(g => g.n);
+    const bj = I.savollar(20, 'boshjoy', 0);
+    const yomon = bj.filter(q => new Set(q.var.map(I.norm)).size !== 4 || !q.var.includes(q.javob));
+    const tz = I.savollar(20, 'tuzish', 0);
+    return { son: r.length, takror: nlar.length - new Set(nlar).size, bj: bj.length, yomon: yomon.length,
+      tzOk: tz.every(q => q.tok.length >= 3 && q.tok.length <= 10), tz: tz.length,
+      // o'xshashlik: variantlar javob bilan bir xil boshlanadi yoki tugaydi
+      oxsh: bj.filter(q => q.var.filter(v => v !== q.javob).some(v => I.oxshash(q.javob, v) > 2)).length / bj.length };
+  });
+  ok(`20-qism: ${m.son} ta gap, raqamlari takrorlanmaydi`, m.son > 100 && m.takror === 0);
+  ok(`bo‘sh joy: ${m.bj} ta savol, har birida 4 xil variant`, m.bj > 100 && m.yomon === 0);
+  ok(`variantlar javobga o‘xshash (${Math.round(m.oxsh * 100)}%)`, m.oxsh > .8);
+  ok(`gap tuzish: ${m.tz} ta bo‘lak, har biri 3–10 so‘z`, m.tz > 50 && m.tzOk);
+
+  console.log('Qism ekrani:');
+  await p.evaluate(() => openQism(VOCAB.findIndex(q => q.qism === 20)));
+  await p.waitForSelector('#qism.active');
+  ok('20-qismda «💬 Gaplar» tugmasi bor', await p.isVisible('#qGapBtn') && /148|1\d\d ta gap/.test(await p.textContent('#qGapIz')));
+  await p.evaluate(() => openQism(0)); await p.waitForTimeout(100);
+  ok('gapi yo‘q qismda tugma ko‘rinmaydi', !(await p.isVisible('#qGapBtn')));
+  await p.evaluate(() => openQism(VOCAB.findIndex(q => q.qism === 20)));
+  await rasm(p, 'gp1-qism.png');
+  await p.click('#qGapBtn'); await p.waitForSelector('#gaplar.active');
+  const yopiq = await p.$$eval('.gp-turlar .mt-top', bs => bs.map(b => b.disabled));
+  ok('tarjimasiz: tuzish va bo‘sh joy ochiq, tarjima va T/N yopiq', JSON.stringify(yopiq) === '[false,false,true,true]');
+  await rasm(p, 'gp2-turlar.png');
+
+  console.log('Gap tuzish:');
+  await p.click('.gp-turlar .mt-top >> nth=0'); await p.waitForSelector('#gpTanla .gp-chip');
+  ok('10 ta savol', /1 \/ 10/.test(await p.textContent('.quiz-count')));
+  ok('kamida 3 ta so‘z beriladi', (await p.$$('#gpTanla .gp-chip')).length >= 3);
+  // to'g'ri tartibda bosamiz
+  const tok = await p.evaluate(() => [...document.querySelectorAll('#gpTanla .gp-chip')].map(c => c.textContent));
+  await rasm(p, 'gp3-tuzish.png');
+  for (let i = tok.length - 1; i >= 0; i--) await p.click(`#gpTanla .gp-chip >> nth=${i}`);
+  ok('hamma so‘z qo‘yilgach «Tekshirish» ochiladi', !(await p.isDisabled('#gpTekshir')));
+  await p.click('#gpJavob .gp-chip >> nth=0');
+  ok('qo‘yilgan so‘zni bosib qaytarsa bo‘ladi', await p.isDisabled('#gpTekshir'));
+  await p.click('#gpTanla .gp-chip:not(.bosh)');
+  await p.click('#gpTekshir');
+  const fb1 = await p.textContent('#gpFb');
+  ok('javob tekshiriladi (to‘g‘ri tartib ko‘rsatiladi yoki «To‘g‘ri»)', /To‘g‘ri/.test(fb1));
+  await rasm(p, 'gp4-tuzish-javob.png');
+  // keyingi savolni aniq to'g'ri yechamiz: to'g'ri tartibni oldindan bilib olamiz
+  await p.click('#gpKeyingi');
+  const tokB = await p.evaluate(() => [...document.querySelectorAll('#gpTanla .gp-chip')].map(c => c.textContent));
+  const tartib = await p.evaluate(t => {
+    const I = window.auGaplarIch;
+    const bolak = I.savollar(20, 'tuzish', 0).find(q => q.tok.length === t.length && [...q.tok].sort().join() === [...t].sort().join());
+    return bolak ? bolak.tok : null;
+  }, tokB);
+  if (tartib) {
+    const ishl = tokB.map(() => false);
+    for (const w of tartib) { const k = tokB.findIndex((x, i) => x === w && !ishl[i]); ishl[k] = true; await p.click(`#gpTanla .gp-chip >> nth=${k}`); }
+    await p.click('#gpTekshir');
+    ok('to‘g‘ri tartib — «To‘g‘ri!»', /✓ To‘g‘ri/.test(await p.textContent('#gpFb')) && await p.isVisible('#gpJavob.ok'));
+  } else ok('to‘g‘ri tartib topildi', false);
+
+  console.log('Bo‘sh joy:');
+  await p.click('#gpIchi .back'); await p.waitForSelector('.gp-turlar');
+  await p.click('.gp-turlar .mt-top >> nth=1'); await p.waitForSelector('.gp-ar .bo');
+  ok('gapda bo‘sh joy va 4 variant', (await p.$$('#gpIchi .choice')).length === 4);
+  await rasm(p, 'gp5-boshjoy.png');
+  await p.click('#gpIchi .choice >> nth=0');
+  ok('javobdan keyin to‘g‘risi yashil', (await p.$$('#gpIchi .choice.correct')).length === 1 && await p.isVisible('#gpKeyingi.show'));
+  for (let i = 1; i < 10; i++) { await p.click('#gpKeyingi'); await p.click('#gpIchi .choice >> nth=0'); }
+  await p.click('#gpKeyingi');
+  ok('natija ekrani: foiz va xato gaplar ro‘yxati', /\d+%/.test(await p.textContent('#gpIchi .res-card')));
+  await rasm(p, 'gp6-natija.png');
+  await p.click('#gpIchi .res-btn.ghost'); await p.waitForSelector('.gp-turlar');
+  ok('eng yaxshi natija mashq turi yonida ko‘rinadi', await p.isVisible('.gp-turlar .ball'));
+
+  console.log('Tarjima bilan (sinov uchun vaqtincha tarjima qo‘yiladi):');
+  await p.evaluate(() => {
+    GAPLAR[20].forEach((g, i) => { if (i < 30) g.uz = 'Sinov tarjimasi ' + (i + 1); });
+    auGaplarOch(20);
+  });
+  ok('tarjima qo‘shilgach hamma tur ochiladi', JSON.stringify(await p.$$eval('.gp-turlar .mt-top', bs => bs.map(b => b.disabled))) === '[false,false,false,false]');
+  await p.click('.gp-turlar .mt-top >> nth=2'); await p.waitForSelector('.gp-ch .choice');
+  const tv = await p.$$eval('.gp-ch .choice', bs => bs.map(b => b.textContent.trim()));
+  const farq = await p.evaluate(v => {
+    const I = window.auGaplarIch, w = v.map(I.sozlar);
+    // har ikki variant orasida farq — bir-ikki so'z (juda o'xshash)
+    let max = 0; for (let a = 0; a < 4; a++) for (let c = a + 1; c < 4; c++) max = Math.max(max, w[a].filter((x, i) => x !== w[c][i]).length);
+    return { max, xil: new Set(v).size, uzun: w.every(x => x.length === w[0].length) };
+  }, tv);
+  ok(`tarjima: 4 xil variant, bir-biridan 1–2 so‘z bilan farq qiladi (eng ko‘pi ${farq.max})`, farq.xil === 4 && farq.max <= 2 && farq.uzun);
+  await rasm(p, 'gp7-tarjima.png');
+  await p.click('.gp-ch .choice >> nth=0');
+  ok('tarjima: javobdan keyin to‘g‘risi belgilanadi', (await p.$$('.gp-ch .choice.correct')).length === 1);
+  await p.click('#gpIchi .back'); await p.waitForSelector('.gp-turlar');
+  await p.click('.gp-turlar .mt-top >> nth=3'); await p.waitForSelector('#gpTfAr');
+  let noto = false;
+  for (let i = 0; i < 10; i++) {
+    await p.click('#gpIchi .choice >> nth=1');                          // «Noto'g'ri»
+    if (await p.$('#gpTfAr mark')) noto = true;
+    await rasm(p, i === 0 ? 'gp8-tf.png' : 'x.png');
+    if (i < 9) await p.click('#gpKeyingi');
+  }
+  ok('to‘g‘ri/noto‘g‘ri: almashtirilgan so‘z qizil bilan ko‘rsatiladi', noto);
+  ok('sahifada JS xatosi yo‘q', jx.length === 0 || (console.log(jx), false));
+  await b.close(); s.close();
+  if (OUT) try { require('fs').unlinkSync(path.join(OUT, 'x.png')); } catch (e) {}
+  console.log(xato ? `\n${xato} ta xato` : '\nhammasi joyida');
+  process.exit(xato ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

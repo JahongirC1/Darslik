@@ -5,7 +5,7 @@
    bo'lishi kerak.                       Ishlatish: node tools/zip.js      */
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const ILDIZ = path.join(__dirname, '..'), DEPLOY = path.join(ILDIZ, 'deploy'), CHIQ = path.join(ILDIZ, 'saytga-yuklash.zip');
-const FAYLLAR = ['index.html', 'fel.html', 'ustoz.html', 'jonli.html', 'sw.js', '_worker.js', 'manifest.json', 'logo.png', 'fon.jpg', 'ikon-ios.png', 'versiya.json'];
+const FAYLLAR = ['index.html', 'fel.html', 'ustoz.html', 'jonli.html', 'sw.js', '_worker.js', 'manifest.json', 'logo.png', 'fon.jpg', 'ikon-ios.png', 'versiya.json', 'gaplar.js'];
 const v = JSON.parse(fs.readFileSync(path.join(DEPLOY, 'versiya.json'), 'utf8')).v;
 for (const f of ['index.html', 'fel.html'])
   if (!fs.readFileSync(path.join(DEPLOY, f), 'utf8').includes(`window.AU_VERSIYA = '${v}'`)) { console.error(`✗ ${f} dagi AU_VERSIYA versiya.json (${v}) bilan bir xil emas`); process.exit(1); }
