@@ -784,6 +784,14 @@ const BREND = {
    ============================================================ */
 const YANGILIKLAR = [
   {
+    id: '2026-12-08',
+    sana: '8-dekabr, 2026',
+    bandlar: [
+      { tur: 'funksiya',
+        matn: '💬 Gaplar: har savolda gap kitobning qaysi mashqi va nechanchi gapi ekani yoziladi, o‘zbekcha tarjimasi ham ko‘rsatiladi. «Gap tarjimasi» va «To‘g‘ri / Noto‘g‘ri» mashqlari ochildi.' }
+    ]
+  },
+  {
     id: '2026-12-07',
     sana: '7-dekabr, 2026',
     bandlar: [
@@ -963,7 +971,7 @@ const YANGILIKLAR = [
   if (q.get('dev') === 'off')   { try { localStorage.removeItem(DKEY); } catch (e) {} }
   window.AU_DEV = (function () { try { return localStorage.getItem(DKEY) === '1'; } catch (e) { return false; } })();
   // build.py qo'yadi — sahifa mazmunidan olingan iz (versiya.json bilan solishtiriladi)
-  window.AU_VERSIYA = '4dbfaa4ad3';
+  window.AU_VERSIYA = '124df0ee16';
 
   /* ---------- foydalanuvchi ---------- */
   function getUser() { try { return JSON.parse(localStorage.getItem(UKEY) || 'null'); } catch (e) { return null; } }

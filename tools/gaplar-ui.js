@@ -28,12 +28,16 @@ const rasm = async (p, n) => { if (OUT) { await p.waitForTimeout(300); await p.s
     const bj = I.savollar(20, 'boshjoy', 0);
     const yomon = bj.filter(q => new Set(q.var.map(I.norm)).size !== 4 || !q.var.includes(q.javob));
     const tz = I.savollar(20, 'tuzish', 0);
-    return { son: r.length, takror: nlar.length - new Set(nlar).size, bj: bj.length, yomon: yomon.length,
+    const joy = ['529-1', 'd531-3b', 'd545-20', 'm20-2', '557-12', '555'].map(n => I.joyi(r.find(g => g.n === n)));
+    return { joy, uzsiz: r.filter(g => !g.uz).length, son: r.length, takror: nlar.length - new Set(nlar).size, bj: bj.length, yomon: yomon.length,
       tzOk: tz.every(q => q.tok.length >= 3 && q.tok.length <= 10), tz: tz.length,
       // o'xshashlik: variantlar javob bilan bir xil boshlanadi yoki tugaydi
       oxsh: bj.filter(q => q.var.filter(v => v !== q.javob).some(v => I.oxshash(q.javob, v) > 2)).length / bj.length };
   });
   ok(`20-qism: ${m.son} ta gap, raqamlari takrorlanmaydi`, m.son > 100 && m.takror === 0);
+  ok('har gapning o‘zbekcha tarjimasi bor', m.uzsiz === 0);
+  ok('kitobdagi joyi: ' + m.joy.join(' | '), JSON.stringify(m.joy) === JSON.stringify(['529-mashq, 1-gap', '531-mashq (suhbat), 3-gap · Salim',
+    '545-mashq (suhbat), 20-gap · Farid va Kamil', 'Yigirmanchi matn, 2-gap', '557-mashq, 12-gap', '555-mashq']));
   ok(`bo‘sh joy: ${m.bj} ta savol, har birida 4 xil variant`, m.bj > 100 && m.yomon === 0);
   ok(`variantlar javobga o‘xshash (${Math.round(m.oxsh * 100)}%)`, m.oxsh > .8);
   ok(`gap tuzish: ${m.tz} ta bo‘lak, har biri 3–10 so‘z`, m.tz > 50 && m.tzOk);
@@ -48,13 +52,14 @@ const rasm = async (p, n) => { if (OUT) { await p.waitForTimeout(300); await p.s
   await rasm(p, 'gp1-qism.png');
   await p.click('#qGapBtn'); await p.waitForSelector('#gaplar.active');
   const yopiq = await p.$$eval('.gp-turlar .mt-top', bs => bs.map(b => b.disabled));
-  ok('tarjimasiz: tuzish va bo‘sh joy ochiq, tarjima va T/N yopiq', JSON.stringify(yopiq) === '[false,false,true,true]');
+  ok('to‘rttala mashq turi ochiq', JSON.stringify(yopiq) === '[false,false,false,false]');
   await rasm(p, 'gp2-turlar.png');
 
   console.log('Gap tuzish:');
   await p.click('.gp-turlar .mt-top >> nth=0'); await p.waitForSelector('#gpTanla .gp-chip');
   ok('10 ta savol', /1 \/ 10/.test(await p.textContent('.quiz-count')));
   ok('kamida 3 ta so‘z beriladi', (await p.$$('#gpTanla .gp-chip')).length >= 3);
+  ok('savolda kitobdagi joyi va tarjimasi bor', /📖 \d+-mashq|📖 Yigirmanchi matn/.test(await p.textContent('.gp-joy')) && (await p.textContent('.gp-tr')).length > 5);
   // to'g'ri tartibda bosamiz
   const tok = await p.evaluate(() => [...document.querySelectorAll('#gpTanla .gp-chip')].map(c => c.textContent));
   await rasm(p, 'gp3-tuzish.png');
@@ -86,22 +91,19 @@ const rasm = async (p, n) => { if (OUT) { await p.waitForTimeout(300); await p.s
   await p.click('#gpIchi .back'); await p.waitForSelector('.gp-turlar');
   await p.click('.gp-turlar .mt-top >> nth=1'); await p.waitForSelector('.gp-ar .bo');
   ok('gapda bo‘sh joy va 4 variant', (await p.$$('#gpIchi .choice')).length === 4);
+  ok('bo‘sh joyda ham joyi va tarjimasi bor', await p.isVisible('.gp-joy') && await p.isVisible('.gp-tr'));
   await rasm(p, 'gp5-boshjoy.png');
   await p.click('#gpIchi .choice >> nth=0');
   ok('javobdan keyin to‘g‘risi yashil', (await p.$$('#gpIchi .choice.correct')).length === 1 && await p.isVisible('#gpKeyingi.show'));
   for (let i = 1; i < 10; i++) { await p.click('#gpKeyingi'); await p.click('#gpIchi .choice >> nth=0'); }
   await p.click('#gpKeyingi');
   ok('natija ekrani: foiz va xato gaplar ro‘yxati', /\d+%/.test(await p.textContent('#gpIchi .res-card')));
+  ok('xato gaplar ro‘yxatida kitobdagi joyi yozilgan', !(await p.$('.gp-xato')) || /📖 .+(gap|mashq)/.test(await p.textContent('.gp-xato small')));
   await rasm(p, 'gp6-natija.png');
   await p.click('#gpIchi .res-btn.ghost'); await p.waitForSelector('.gp-turlar');
   ok('eng yaxshi natija mashq turi yonida ko‘rinadi', await p.isVisible('.gp-turlar .ball'));
 
-  console.log('Tarjima bilan (sinov uchun vaqtincha tarjima qo‘yiladi):');
-  await p.evaluate(() => {
-    GAPLAR[20].forEach((g, i) => { if (i < 30) g.uz = 'Sinov tarjimasi ' + (i + 1); });
-    auGaplarOch(20);
-  });
-  ok('tarjima qo‘shilgach hamma tur ochiladi', JSON.stringify(await p.$$eval('.gp-turlar .mt-top', bs => bs.map(b => b.disabled))) === '[false,false,false,false]');
+  console.log('Tarjima va to‘g‘ri/noto‘g‘ri:');
   await p.click('.gp-turlar .mt-top >> nth=2'); await p.waitForSelector('.gp-ch .choice');
   const tv = await p.$$eval('.gp-ch .choice', bs => bs.map(b => b.textContent.trim()));
   const farq = await p.evaluate(v => {
