@@ -941,6 +941,14 @@ const BREND = {
    ============================================================ */
 const YANGILIKLAR = [
   {
+    id: '2026-12-08c',
+    sana: '8-dekabr, 2026',
+    bandlar: [
+      { tur: 'funksiya',
+        matn: '💬 Gaplar: 22-qism qo‘shildi — kitobdagi 189 ta gap (mashqlar, Usoma va Otabek suhbati, Iroqdan maktub, «Alisher Navoiy» matni) o‘zbekcha tarjimasi bilan.' }
+    ]
+  },
+  {
     id: '2026-12-08b',
     sana: '8-dekabr, 2026',
     bandlar: [
@@ -1136,7 +1144,7 @@ const YANGILIKLAR = [
   if (q.get('dev') === 'off')   { try { localStorage.removeItem(DKEY); } catch (e) {} }
   window.AU_DEV = (function () { try { return localStorage.getItem(DKEY) === '1'; } catch (e) { return false; } })();
   // build.py qo'yadi — sahifa mazmunidan olingan iz (versiya.json bilan solishtiriladi)
-  window.AU_VERSIYA = '5c21a7e0d3';
+  window.AU_VERSIYA = '7d22b4c1e9';
 
   /* ---------- foydalanuvchi ---------- */
   function getUser() { try { return JSON.parse(localStorage.getItem(UKEY) || 'null'); } catch (e) { return null; } }

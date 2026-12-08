@@ -55,6 +55,24 @@ const rasm = async (p, n) => { if (OUT) { await p.waitForTimeout(300); await p.s
   ok('21-qism joylari: ' + m21.joy.join(' | '), JSON.stringify(m21.joy) === JSON.stringify(['564-mashq, 1-gap', '567-mashq (suhbat), 2-gap · Sabri',
     '571-mashq (suhbat), 1-gap · Nabila', 'Yigirma birinchi matn, 3-gap', '581-mashq, 15-gap']));
   ok(`21-qism bo‘sh joy: ${m21.bj} ta, 4 xil variant; tuzish: ${m21.tz} ta bo‘lak`, m21.bj > 100 && m21.yomon === 0 && m21.tz > 50 && m21.tzOk);
+  const m22 = await p.evaluate(() => {
+    const I = window.auGaplarIch, r = GAPLAR[22] || [];
+    const nlar = r.map(g => g.n);
+    const bj = I.savollar(22, 'boshjoy', 0), tz = I.savollar(22, 'tuzish', 0);
+    const joy = ['587-1', 'd592-2', 'm22-1', '602-10'].map(n => I.joyi(r.find(g => g.n === n)));
+    return { joy, son: r.length, uzsiz: r.filter(g => !g.uz).length, takror: nlar.length - new Set(nlar).size,
+      bj: bj.length, yomon: bj.filter(q => new Set(q.var.map(I.norm)).size !== 4 || !q.var.includes(q.javob)).length,
+      tz: tz.length, tzOk: tz.every(q => q.tok.length >= 3 && q.tok.length <= 10), vocab: VOCAB.some(q => q.qism === 22) };
+  });
+  ok(`22-qism: ${m22.son} ta gap, hammasi tarjimali, raqamlari takrorlanmaydi`, m22.son > 150 && m22.uzsiz === 0 && m22.takror === 0);
+  ok('22-qism joylari: ' + m22.joy.join(' | '), JSON.stringify(m22.joy) === JSON.stringify(['587-mashq, 1-gap', '592-mashq (suhbat), 2-gap · Otabek',
+    'Yigirma ikkinchi matn, 1-gap', '602-mashq, 10-gap']));
+  ok(`22-qism bo‘sh joy: ${m22.bj} ta, 4 xil variant; tuzish: ${m22.tz} ta bo‘lak`, m22.bj > 150 && m22.yomon === 0 && m22.tz > 50 && m22.tzOk);
+  if (m22.vocab) {
+    await p.evaluate(() => openQism(VOCAB.findIndex(q => q.qism === 22)));
+    await p.waitForSelector('#qism.active');
+    ok('22-qismda «💬 Gaplar» tugmasi bor', await p.isVisible('#qGapBtn'));
+  } else ok('VOCAB da 22-qism bor', false);
   if (m21.vocab) {
     await p.evaluate(() => openQism(VOCAB.findIndex(q => q.qism === 21)));
     await p.waitForSelector('#qism.active');
