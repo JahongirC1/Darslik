@@ -42,6 +42,25 @@ const rasm = async (p, n) => { if (OUT) { await p.waitForTimeout(300); await p.s
   ok(`variantlar javobga o‘xshash (${Math.round(m.oxsh * 100)}%)`, m.oxsh > .8);
   ok(`gap tuzish: ${m.tz} ta bo‘lak, har biri 3–10 so‘z`, m.tz > 50 && m.tzOk);
 
+  const m21 = await p.evaluate(() => {
+    const I = window.auGaplarIch, r = GAPLAR[21] || [];
+    const nlar = r.map(g => g.n);
+    const bj = I.savollar(21, 'boshjoy', 0), tz = I.savollar(21, 'tuzish', 0);
+    const joy = ['564-1', 'd567-2', 'd571-1', 'm21-3', '581-15'].map(n => I.joyi(r.find(g => g.n === n)));
+    return { joy, son: r.length, uzsiz: r.filter(g => !g.uz).length, takror: nlar.length - new Set(nlar).size,
+      bj: bj.length, yomon: bj.filter(q => new Set(q.var.map(I.norm)).size !== 4 || !q.var.includes(q.javob)).length,
+      tz: tz.length, tzOk: tz.every(q => q.tok.length >= 3 && q.tok.length <= 10), vocab: VOCAB.some(q => q.qism === 21) };
+  });
+  ok(`21-qism: ${m21.son} ta gap, hammasi tarjimali, raqamlari takrorlanmaydi`, m21.son > 100 && m21.uzsiz === 0 && m21.takror === 0);
+  ok('21-qism joylari: ' + m21.joy.join(' | '), JSON.stringify(m21.joy) === JSON.stringify(['564-mashq, 1-gap', '567-mashq (suhbat), 2-gap · Sabri',
+    '571-mashq (suhbat), 1-gap · Nabila', 'Yigirma birinchi matn, 3-gap', '581-mashq, 15-gap']));
+  ok(`21-qism bo‘sh joy: ${m21.bj} ta, 4 xil variant; tuzish: ${m21.tz} ta bo‘lak`, m21.bj > 100 && m21.yomon === 0 && m21.tz > 50 && m21.tzOk);
+  if (m21.vocab) {
+    await p.evaluate(() => openQism(VOCAB.findIndex(q => q.qism === 21)));
+    await p.waitForSelector('#qism.active');
+    ok('21-qismda «💬 Gaplar» tugmasi bor', await p.isVisible('#qGapBtn'));
+  } else ok('VOCAB da 21-qism bor', false);
+
   console.log('Qism ekrani:');
   await p.evaluate(() => openQism(VOCAB.findIndex(q => q.qism === 20)));
   await p.waitForSelector('#qism.active');

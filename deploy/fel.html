@@ -784,6 +784,14 @@ const BREND = {
    ============================================================ */
 const YANGILIKLAR = [
   {
+    id: '2026-12-08b',
+    sana: '8-dekabr, 2026',
+    bandlar: [
+      { tur: 'funksiya',
+        matn: '💬 Gaplar: 21-qism qo‘shildi — kitobdagi 141 ta gap (mashqlar, ikki suhbat, «Mustaqil O‘zbekiston» matni va savollar) o‘zbekcha tarjimasi bilan.' }
+    ]
+  },
+  {
     id: '2026-12-08',
     sana: '8-dekabr, 2026',
     bandlar: [
@@ -971,7 +979,7 @@ const YANGILIKLAR = [
   if (q.get('dev') === 'off')   { try { localStorage.removeItem(DKEY); } catch (e) {} }
   window.AU_DEV = (function () { try { return localStorage.getItem(DKEY) === '1'; } catch (e) { return false; } })();
   // build.py qo'yadi — sahifa mazmunidan olingan iz (versiya.json bilan solishtiriladi)
-  window.AU_VERSIYA = '124df0ee16';
+  window.AU_VERSIYA = '5c21a7e0d3';
 
   /* ---------- foydalanuvchi ---------- */
   function getUser() { try { return JSON.parse(localStorage.getItem(UKEY) || 'null'); } catch (e) { return null; } }
