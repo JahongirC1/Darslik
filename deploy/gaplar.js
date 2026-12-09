@@ -148,6 +148,22 @@ const GAPLAR = window.GAPLAR = {
     { n: '551-26', ar: 'حتى أسوأ عملاء السلطة لم يجرؤوا على الإعراب عن استنكارهم.', uz: 'Hatto hokimiyatning eng yomon malaylari ham o‘z noroziligini bildirishga jur’at qilisholmadi.' },
     { n: '551-27', ar: 'في الزاوية البعيدة وداد منكبة على بعض المراجع لاستكمال دراستها عن «هملت».', uz: 'Uzoq burchakda Vidod «Hamlet» haqidagi tadqiqotini nihoyasiga yetkazish uchun ba’zi qo‘llanmalarga berilib o‘tiribdi.' },
     { n: '551-28', ar: 'حاولت الطالبة استعادة حالتها السابقة ولكن لم تتمكن.', uz: 'Talaba qiz avvalgi holatiga qaytishga harakat qildi, lekin uddalay olmadi.' },
+    // 552-mashq (o'zbekchadan arabchaga: arabchasi dastur tarjimasi, t: 1)
+    { n: '552-1', t: 1, ar: 'هل قرأتم المقالة المكتوبة في جريدة «صوت أوزبكستان» عن هذا المستشفى الجديد في مدينتنا؟', uz: 'Shahrimizdagi bu yangi shifoxona haqida «O‘zbekiston ovozi» gazetasida yozilgan maqolani o‘qidingizmi (mz.)?' },
+    { n: '552-2', t: 1, ar: 'الخدمة في سبيل استقلال جمهوريتنا والاستشهاد في هذا السبيل إذا لزم الأمر شرف لكل مواطن.', uz: 'Respublikamiz istiqloli yo‘lida xizmat qilish, kerak bo‘lsa bu yo‘lda qurbon bo‘lish har bir fuqaro uchun sharafdir.' },
+    { n: '552-3', t: 1, ar: 'من المستحسن أن نذهب إلى مستشفى المدينة ونزور صديقنا الطالب الذي يعالج هناك.', uz: 'Yaxshisi, shahar shifoxonasiga borib, u yerda davolanayotgan talaba do‘stimizni ziyorat qilamiz.' },
+    { n: '552-4', t: 1, ar: 'الاستيقاظ في الصباح الباكر وممارسة الرياضة كل يوم مفيدان جدا للصحة.', uz: 'Erta tongda uyg‘onish va badantarbiya bilan har kuni shug‘ullanish salomatlik uchun juda foydalidir.' },
+    { n: '552-5', t: 1, ar: 'متحف دراسة الإقليم في مدينتنا خال دائما باستثناء بعض الموظفين والموظفات.', uz: 'Ayrim xodim va xodimalarni hisobga olmaganda, shahrimizdagi o‘lkani o‘rganish muzeyi har doim bo‘m-bo‘sh bo‘ladi.' },
+    { n: '552-6', t: 1, ar: 'أوزبكستان دولة ذات مستقبل عظيم.', uz: 'O‘zbekiston kelajagi buyuk davlatdir.' },
+    { n: '552-7', t: 1, ar: 'دراسة اللغة الأجنبية تتطلب ممارسة مستمرة.', uz: 'Xorijiy tilni o‘rganish uzluksiz shug‘ullanishni talab qiladi.' },
+    { n: '552-8', t: 1, ar: 'أعد ابني جميع الكتب المدرسية اللازمة استعدادا للعام الدراسي الجديد.', uz: 'O‘g‘lim yangi o‘quv yiliga tayyorgarlik ko‘rish ma’nosida zarur darsliklarning barchasini hozirlab qo‘ydi.' },
+    { n: '552-9', t: 1, ar: 'نشر الكتاب المدرسي الجديد للغة العربية نجاح كبير للاستعراب الأوزبكي.', uz: 'Arab tili yangi darsligining nashr etilishi o‘zbek arabshunosligining ulkan yutug‘idir.' },
+    { n: '552-10', t: 1, ar: 'يتردد الطلاب على مكتبة جامعتنا في العطلة الصيفية أيضا ويستعيرون مختلف الكتب العلمية والأدبية للمطالعة في الصيف.', uz: 'Universitetimiz kutubxonasiga yozgi ta’til paytida ham talabalar kelib turishadi va yozda o‘qish uchun turli ilmiy va badiiy kitoblarni olishadi.' },
+    { n: '552-11', t: 1, ar: 'وضعت ملابسي المستعملة وأدواتي الشخصية في الحقيبة وتوجهت نحو المطار.', uz: 'Men kiyilib kir bo‘lgan kiyimlarim va shaxsiy buyumlarimni jomadonga soldim va tayyoragoh tomon yo‘l oldim.' },
+    { n: '552-12', t: 1, ar: 'سافرت جماعة من طلاب قسم الاستشراق إلى جامعة القاهرة لاستكمال دراستهم.', uz: 'Sharqshunoslik bo‘limining bir guruh talabalari o‘qishni takomiliga yetkazish maqsadida Qohira universitetiga jo‘nab ketishdi.' },
+    { n: '552-13', t: 1, ar: 'هذا الخبر الهام عن تعزيز العلاقات بين الدولتين مستمد من وكالات الأنباء الرسمية.', uz: 'Ikki davlat o‘rtasidagi aloqalarni mustahkamlash borasidagi bu muhim xabar rasmiy axborot agentliklaridan olingan.' },
+    { n: '552-14', t: 1, ar: 'رفع الضيف يديه استحسانا لاقتراحنا هذا.', uz: 'Bizning bu taklifimizni ma’qullash ma’nosida mehmon qo‘llarini yuqori ko‘tardi.' },
+    { n: '552-15', t: 1, ar: 'عندما سمعنا هذا الخبر من التلفزيون تبادلنا نظرات الاستغراب.', uz: 'Biz televizordan bu yangilikni eshitganimizda, hayron bo‘lib bir-birimizga qaradik.' },
     // 555-mashq
     { n: '555', ar: 'نظرت إليه سوسن بعينين مغرورقتين بالدموع وقالت بشجاعة.', uz: 'Sausan unga yoshga to‘lgan ko‘zlari bilan qaradi va jasorat bilan dedi.' },
     // Yigirmanchi matn: سمرقند
@@ -782,7 +798,7 @@ function joyi(g) {
   let m;
   if ((m = g.n.match(/^d(\d+)-(\d+)/))) return `${m[1]}-mashq (suhbat), ${m[2]}-gap${g.k ? ' · ' + g.k : ''}`;
   if ((m = g.n.match(/^m(\d+)-(\d+)/))) return `${MATN[m[1]] || m[1] + '-qism matni'}, ${m[2]}-gap`;
-  if ((m = g.n.match(/^(\d+)-(\d+)/))) return `${m[1]}-mashq, ${m[2]}-gap`;
+  if ((m = g.n.match(/^(\d+)-(\d+)/))) return `${m[1]}-mashq, ${m[2]}-gap${g.t ? ' (o‘zbekchadan arabchaga)' : ''}`;
   return `${g.n}-mashq`;
 }
 const joyBelgi = g => `<div class="gp-joy">📖 ${esc(joyi(g))}</div>`;

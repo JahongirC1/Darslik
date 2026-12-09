@@ -28,7 +28,7 @@ const rasm = async (p, n) => { if (OUT) { await p.waitForTimeout(300); await p.s
     const bj = I.savollar(20, 'boshjoy', 0);
     const yomon = bj.filter(q => new Set(q.var.map(I.norm)).size !== 4 || !q.var.includes(q.javob));
     const tz = I.savollar(20, 'tuzish', 0);
-    const joy = ['529-1', 'd531-3b', 'd545-20', 'm20-2', '557-12', '555'].map(n => I.joyi(r.find(g => g.n === n)));
+    const joy = ['529-1', 'd531-3b', 'd545-20', 'm20-2', '557-12', '555', '552-15'].map(n => I.joyi(r.find(g => g.n === n)));
     return { joy, uzsiz: r.filter(g => !g.uz).length, son: r.length, takror: nlar.length - new Set(nlar).size, bj: bj.length, yomon: yomon.length,
       tzOk: tz.every(q => q.tok.length >= 3 && q.tok.length <= 10), tz: tz.length,
       // o'xshashlik: variantlar javob bilan bir xil boshlanadi yoki tugaydi
@@ -37,7 +37,7 @@ const rasm = async (p, n) => { if (OUT) { await p.waitForTimeout(300); await p.s
   ok(`20-qism: ${m.son} ta gap, raqamlari takrorlanmaydi`, m.son > 100 && m.takror === 0);
   ok('har gapning o‘zbekcha tarjimasi bor', m.uzsiz === 0);
   ok('kitobdagi joyi: ' + m.joy.join(' | '), JSON.stringify(m.joy) === JSON.stringify(['529-mashq, 1-gap', '531-mashq (suhbat), 3-gap · Salim',
-    '545-mashq (suhbat), 20-gap · Farid va Kamil', 'Yigirmanchi matn, 2-gap', '557-mashq, 12-gap', '555-mashq']));
+    '545-mashq (suhbat), 20-gap · Farid va Kamil', 'Yigirmanchi matn, 2-gap', '557-mashq, 12-gap', '555-mashq', '552-mashq, 15-gap (o‘zbekchadan arabchaga)']));
   ok(`bo‘sh joy: ${m.bj} ta savol, har birida 4 xil variant`, m.bj > 100 && m.yomon === 0);
   ok(`variantlar javobga o‘xshash (${Math.round(m.oxsh * 100)}%)`, m.oxsh > .8);
   ok(`gap tuzish: ${m.tz} ta bo‘lak, har biri 3–10 so‘z`, m.tz > 50 && m.tzOk);
