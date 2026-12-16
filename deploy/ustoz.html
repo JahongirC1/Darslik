@@ -7592,7 +7592,7 @@ function asosiyChiz() {
   $('salom').textContent = admin ? 'Admin paneli' : KIM.nom;
   $('rolIzoh').textContent = admin ? 'barcha guruhlar · boshqaruv' : sardor ? '⭐ sardor · battle, jonli test, guruhga e’lon' : 'ustoz · ' + KIM.guruhlar.length + ' ta guruh';
   const tablar = sardor ? [['guruhlar', 'Guruhim'], ['jonli', '🎮 Jonli test'], ['battle', '⚔️ Battle']]
-    : [['guruhlar', 'Guruhlar'], ['jonli', '🎮 Jonli test'], ['battle', '⚔️ Battle'], ['chat', '💬 Chat']].concat(admin ? [['ustozlar', 'Ustozlar' + kutNishon('ustoz')], ['sardorlar', '⭐ Sardorlar'], ['sozlar', '📝 So‘z takliflari' + kutNishon('soz')], ['boshqaruv', 'Guruhlarni boshqarish' + kutNishon('univ')]] : []);
+    : [['guruhlar', 'Guruhlar'], ['jonli', '🎮 Jonli test'], ['battle', '⚔️ Battle'], ['chat', '💬 Chat']].concat(admin ? [['ustozlar', 'Ustozlar' + kutNishon('ustoz')], ['sardorlar', '⭐ Sardorlar'], ['biriktir', '➕ Talabani guruhga'], ['sozlar', '📝 So‘z takliflari' + kutNishon('soz')], ['boshqaruv', 'Guruhlarni boshqarish' + kutNishon('univ')]] : []);
   if (!tablar.some(t => t[0] === ATAB)) ATAB = 'guruhlar';
   $('asosiyTab').innerHTML = tablar.map(([k, n]) => `<button class="tab${ATAB === k ? ' on' : ''}" onclick="ATAB='${k}';asosiyChiz()">${n}</button>`).join('');
   const el = $('asosiyIchi');
@@ -7616,7 +7616,61 @@ function asosiyChiz() {
   } else if (ATAB === 'ustozlar') ustozlarChiz(el);
   else if (ATAB === 'sardorlar') sardorlarChiz(el);
   else if (ATAB === 'sozlar') sozlarChiz(el);
+  else if (ATAB === 'biriktir') biriktirChiz(el);
   else boshqaruvChiz(el);
+}
+/* ---------------- admin: istalgan foydalanuvchini guruhga biriktirish ----------------
+   Talaba so'rov yubormagan bo'lsa ham: ismi yoki telefoni bo'yicha topiladi va tanlangan
+   guruhga darrov (tasdiqlangan holda) qo'shiladi. Guruh ro'yxatda bo'lmasa — avval
+   «Guruhlarni boshqarish» da yaratiladi.                                               */
+let BIR_Q = '', BIR_T = null;
+function biriktirChiz(el) {
+  el.innerHTML = `<div class="karta" style="max-width:720px"><h3>➕ Talabani guruhga biriktirish</h3>
+    <p class="izoh" style="margin:0 0 10px">Saytdan ro‘yxatdan o‘tgan istalgan foydalanuvchini toping (ism, familiya yoki telefon) va guruhini tanlang — u so‘rov yubormagan bo‘lsa ham darrov guruhga qo‘shiladi. Kerakli guruh ro‘yxatda bo‘lmasa, avval «Guruhlarni boshqarish» da yarating.</p>
+    <div class="maydon"><input id="birQ" placeholder="Masalan: Aliyev yoki 90 123 45 67" value="${esc(BIR_Q)}" oninput="BIR_Q=this.value;clearTimeout(BIR_T);BIR_T=setTimeout(biriktirQidir,400)"></div>
+    <div id="birNat"><div class="bosh-bosh" style="padding:14px">Kamida 2 ta harf yoki telefon raqamini yozing.</div></div></div>`;
+  if (BIR_Q.trim().length >= 2) biriktirQidir();
+}
+function guruhTanlov(sel) {
+  const g = KIM.guruhlar || [];
+  return '<option value="">— guruhni tanlang —</option>' + univlar(g).map(([u, ug]) => `<optgroup label="${esc(univNom(u))}">` +
+    ug.map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(kursNom(x.kurs))} · ${esc(x.nom)}</option>`).join('') + '</optgroup>').join('');
+}
+async function biriktirQidir() {
+  const el = $('birNat'); if (!el) return;
+  const q = BIR_Q.trim();
+  if (q.length < 2) { el.innerHTML = '<div class="bosh-bosh" style="padding:14px">Kamida 2 ta harf yoki telefon raqamini yozing.</div>'; return; }
+  el.innerHTML = '<div class="bosh-bosh" style="padding:14px">Qidirilmoqda…</div>';
+  const d = await api('foydalanuvchi-qidir?q=' + encodeURIComponent(q));
+  if ($('birQ') && $('birQ').value.trim() !== q) return;          // bu orada boshqa narsa yozildi
+  if (!d.ok) { el.innerHTML = `<div class="xabar xato">${esc(d.xato || 'Qidirib bo‘lmadi')}</div>`; return; }
+  const r = d.topildi || [];
+  if (!r.length) { el.innerHTML = '<div class="bosh-bosh" style="padding:14px">Hech kim topilmadi. Telefon raqamini to‘liq yozib ko‘ring.</div>'; return; }
+  el.innerHTML = r.map((x, i) => {
+    const g = x.guruh, gm = g ? `${esc(univNom(g.univ))} · ${esc(kursNom(g.kurs))} · <b>${esc(g.nom)}</b>${g.holat === 'tasdiqlangan' ? '' : ' (so‘rov kutilmoqda)'}` : 'guruhi yo‘q';
+    return `<div style="border:1px solid var(--chiziq,#e3e6ee);border-radius:14px;padding:12px;margin-bottom:10px">
+      <div class="ism" style="font-weight:800">${esc(x.ism)} ${esc(x.familiya)} <span class="tel" style="font-weight:600">${esc(x.tel)}</span></div>
+      <div class="tel" style="margin:4px 0 8px">Hozir: ${gm}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="birG${i}" style="flex:1;min-width:180px">${guruhTanlov(g ? g.id : null)}</select>
+      <span class="amal"><button class="ha" onclick="biriktir(${i})">✓ Biriktirish</button></span></div><div class="xabar" id="birX${i}"></div></div>`;
+  }).join('');
+  BIR_R = r;
+}
+let BIR_R = [];
+async function biriktir(i) {
+  const x = BIR_R[i], gid = Number(($('birG' + i) || {}).value), xb = $('birX' + i);
+  if (!x) return;
+  if (!gid) { xb.className = 'xabar xato'; xb.textContent = 'Guruhni tanlang'; return; }
+  const g = (KIM.guruhlar || []).find(y => y.id === gid);
+  if (!confirm(`${x.ism} ${x.familiya} (${x.tel}) — ${g ? univNom(g.univ) + ', ' + kursNom(g.kurs) + ', ' + g.nom + '-guruh' : 'tanlangan guruh'}ga qo‘shilsinmi?`)) return;
+  const d = await api('azo-biriktir', { tel: x.tel, guruh_id: gid, ism: x.ism, familiya: x.familiya });
+  xb.className = 'xabar ' + (d.ok ? 'ok' : 'xato');
+  xb.textContent = d.ok ? '✓ ' + d.guruh + '-guruhga qo‘shildi' : (d.xato || 'Bo‘lmadi');
+  if (d.ok) {
+    await yangilaKabinet(); await biriktirQidir();
+    const yx = $('birX' + BIR_R.findIndex(y => y.tel === x.tel));
+    if (yx) { yx.className = 'xabar ok'; yx.textContent = '✓ ' + d.guruh + '-guruhga qo‘shildi'; }
+  }
 }
 /* ---------------- admin: foydalanuvchilar taklif qilgan so'zlar ----------------
    Talaba «Mening lug'atim»dan so'z taklif qiladi → shu yerga keladi. Qabul qilinsa —

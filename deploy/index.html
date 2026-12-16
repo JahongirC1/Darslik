@@ -941,6 +941,14 @@ const BREND = {
    ============================================================ */
 const YANGILIKLAR = [
   {
+    id: '2026-12-16',
+    sana: '16-dekabr, 2026',
+    bandlar: [
+      { tur: 'tuzatish',
+        matn: 'Sahifa oxiridagi «guruhim», «chiqish» havolalarini 💬 chat tugmasi endi yopib qo‘ymaydi.' }
+    ]
+  },
+  {
     id: '2026-12-09',
     sana: '9-dekabr, 2026',
     bandlar: [
@@ -1152,7 +1160,7 @@ const YANGILIKLAR = [
   if (q.get('dev') === 'off')   { try { localStorage.removeItem(DKEY); } catch (e) {} }
   window.AU_DEV = (function () { try { return localStorage.getItem(DKEY) === '1'; } catch (e) { return false; } })();
   // build.py qo'yadi — sahifa mazmunidan olingan iz (versiya.json bilan solishtiriladi)
-  window.AU_VERSIYA = '8e52c0a7f1';
+  window.AU_VERSIYA = '9b16d3e4a2';
 
   /* ---------- foydalanuvchi ---------- */
   function getUser() { try { return JSON.parse(localStorage.getItem(UKEY) || 'null'); } catch (e) { return null; } }
@@ -1410,7 +1418,7 @@ const YANGILIKLAR = [
           return `<a style="${L}color:${h.rang}" href="${h.manzil}" target="_blank" rel="noopener">${h.pastNom}</a>`;
         }).join('') + `</div>`
       : '';
-    return `<div style="text-align:center;padding:16px 14px 6px;font-family:'Manrope',system-ui,sans-serif">
+    return `<div style="text-align:center;padding:16px 14px 78px;font-family:'Manrope',system-ui,sans-serif">
       <div id="auNom" onclick="auNomBos()" style="font-size:12px;font-weight:800;color:var(--ink,#1a2238);
         margin-bottom:${BREND.pastQator ? '3px' : '9px'};cursor:pointer;transition:transform .11s;user-select:none;
         -webkit-user-select:none;-webkit-tap-highlight-color:transparent">${BREND.markaz}</div>

@@ -2126,6 +2126,53 @@ async function guruhApi(request, url, env) {
       ]);
       return json({ ok: true });
     }
+    /* ---------- admin: istalgan foydalanuvchini istalgan guruhga biriktirish ----------
+       Talaba o'zi so'rov yubormagan bo'lsa ham (masalan, Telegramda «meni 25-20 ga qo'shing» deb yozgan). */
+    if (yol === 'foydalanuvchi-qidir') {                            // ?q= — ism, familiya yoki telefon
+      const q = matn(url.searchParams.get('q'), 60).replace(/\s+/g, ' ');
+      if (q.length < 2) return json({ ok: true, topildi: [] });
+      const top = new Map(), qosh = (tel, ism, fam) => { if (tel && !top.has(tel)) top.set(tel, { tel, ism: ism || '', familiya: fam || '' }); };
+      const tel = telNorm(q);
+      if (tel) {
+        let u = null; try { u = env.DB ? await env.DB.get('user:' + tel, 'json') : null; } catch (e) {}
+        if (u) qosh(tel, u.ism, u.familiya);
+      }
+      const raq = q.replace(/\D/g, ''), sozlar = q.split(' ').filter(Boolean).slice(0, 3);
+      const shart = (ustun) => sozlar.map(() => `(${ustun.map(c => c + ' LIKE ?').join(' OR ')})`).join(' AND ');
+      const bog = (n) => sozlar.flatMap(s => Array(n).fill('%' + s + '%'));
+      const ism = ['ism', 'familiya'];
+      const lar = [
+        ...(((await db.prepare(`SELECT tel, ism, familiya FROM azolar WHERE ${shart(ism)} LIMIT 30`).bind(...bog(2)).all()).results) || []),
+        ...(((await db.prepare(`SELECT tel, ism, familiya FROM natijalar WHERE tel IS NOT NULL AND ${shart(ism)} GROUP BY tel LIMIT 30`).bind(...bog(2)).all()).results) || [])
+      ];
+      if (raq.length >= 4) lar.push(...(((await db.prepare(`SELECT tel, ism, familiya FROM natijalar WHERE tel LIKE ? GROUP BY tel LIMIT 30`).bind('%' + raq + '%').all()).results) || []),
+        ...(((await db.prepare(`SELECT tel, ism, familiya FROM azolar WHERE tel LIKE ? LIMIT 30`).bind('%' + raq + '%').all()).results) || []));
+      lar.forEach(x => qosh(x.tel, x.ism, x.familiya));
+      const r = [...top.values()].slice(0, 30);
+      for (const x of r) {
+        const a = await db.prepare(`SELECT a.guruh_id, a.holat, g.nom, g.kurs, g.univ FROM azolar a LEFT JOIN guruhlar g ON g.id = a.guruh_id WHERE a.tel = ?`).bind(x.tel).first();
+        x.guruh = a && a.guruh_id && a.nom ? { id: a.guruh_id, nom: a.nom, kurs: a.kurs || 0, univ: a.univ || 'jtu', holat: a.holat } : null;
+      }
+      return json({ ok: true, topildi: r });
+    }
+    if (yol === 'azo-biriktir' && request.method === 'POST') {     // {tel, guruh_id, ism?, familiya?} — so'rovsiz, darhol tasdiqlangan
+      const tel = telNorm(d.tel);
+      if (!tel) return json({ ok: false, xato: 'telefon raqami noto‘g‘ri' }, 400);
+      const g = await db.prepare('SELECT id, nom FROM guruhlar WHERE id = ?').bind(Number(d.guruh_id)).first();
+      if (!g) return json({ ok: false, xato: 'guruh topilmadi' }, 404);
+      let ism = matn(d.ism, 60), fam = matn(d.familiya, 60);
+      if (!ism) {                                                   // ismi bazadagi oxirgi yozuvdan
+        const a = await db.prepare('SELECT ism, familiya FROM azolar WHERE tel = ?').bind(tel).first()
+          || await db.prepare('SELECT ism, familiya FROM natijalar WHERE tel = ? ORDER BY id DESC LIMIT 1').bind(tel).first();
+        let u = null; if (!a) try { u = env.DB ? await env.DB.get('user:' + tel, 'json') : null; } catch (e) {}
+        const m = a || u || {}; ism = matn(m.ism, 60); fam = matn(m.familiya, 60);
+      }
+      await db.prepare(`INSERT INTO azolar (tel, ism, familiya, guruh_id, holat, sorov_vaqt, tasdiq_vaqt, tasdiqlagan) VALUES (?, ?, ?, ?, 'tasdiqlangan', ?, ?, 'Admin')
+                        ON CONFLICT(tel) DO UPDATE SET ism = COALESCE(NULLIF(excluded.ism, ''), azolar.ism), familiya = COALESCE(NULLIF(excluded.familiya, ''), azolar.familiya),
+                        guruh_id = excluded.guruh_id, holat = 'tasdiqlangan', tasdiq_vaqt = excluded.tasdiq_vaqt, tasdiqlagan = 'Admin'`)
+        .bind(tel, ism, fam, g.id, hozirIso(), hozirIso()).run();
+      return json({ ok: true, guruh: g.nom });
+    }
     if (yol === 'azo-kochir' && request.method === 'POST') {      // boshqa guruhga yoki guruhdan chiqarish
       const tel = telNorm(d.tel);
       if (!tel) return json({ ok: false, xato: 'telefon raqami noto‘g‘ri' }, 400);
