@@ -751,11 +751,26 @@ html[data-tun="1"] .oy{
       <div class="karta">
         <div class="maydon"><label>Login</label><input id="kLogin" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
         <div class="maydon"><label>Parol</label><div class="parol-q"><input id="kParol" type="password" autocomplete="current-password"><button type="button" class="koz" onclick="parolKoz(this)" aria-label="Parolni ko‘rsatish" title="Parolni ko‘rsatish"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line class="chiziq" x1="3" y1="3" x2="21" y2="21"/></svg></button></div></div>
+        <div class="maydon" id="kTelM"><label>Telefon raqamingiz <small>(ustozlar uchun majburiy)</small></label><input id="kTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></div>
         <button class="asosiy-btn" id="kBtn" onclick="kirish()">Kirish</button>
         <div class="xabar xato" id="kXabar"></div>
       </div>
       <button class="kichik-btn us-och" onclick="usSorovOch()">🙋 Ustozman, lekin loginim yo‘q — ruxsat so‘rash</button>
       <div class="karta" id="usSorov" style="display:none;margin-top:12px;text-align:left"></div>
+    </div>
+  </div>
+
+  <!-- USTOZ TELEFONI (oldin kirib qolgan, raqami bazada yo'q ustoz uchun) -->
+  <div class="ekran" id="eTel">
+    <div class="kirish">
+      <h2>📞 Telefon raqamingiz</h2>
+      <p>Kabinetga kirish uchun telefon raqamingizni kiriting — admin siz bilan bog‘lana olishi uchun.</p>
+      <div class="karta">
+        <div class="maydon"><label>Telefon raqami</label><input id="tTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></div>
+        <button class="asosiy-btn" id="tBtn" onclick="telSaqla()">Saqlash va kirish</button>
+        <div class="xabar xato" id="tXabar"></div>
+      </div>
+      <button class="kichik-btn" onclick="chiqish()">Chiqish</button>
     </div>
   </div>
 
@@ -7506,13 +7521,20 @@ async function usSorovYubor() {
   if (!d.ok) { x.className = 'xabar xato'; x.textContent = d.xato || 'Yuborilmadi'; return; }
   $('usSorov').innerHTML = '<h3>✅ So‘rovingiz yuborildi</h3><p class="izoh" style="margin:0">Admin ko‘rib chiqib, siz bilan bog‘lanadi va login-parol beradi.</p>';
 }
+// ustoz telefon raqami: admin va sardor (login — telefon) uchun so'ralmaydi
+const TELKEY = 'au_kabinet_tel';
+function ustozLogin(l) { l = String(l || '').trim().toLowerCase(); return !!l && l !== 'admin' && !/^[+\d\s()-]{9,20}$/.test(l); }
+function telTekshir(t) { const d = String(t || '').replace(/\D/g, ''); return d.length === 9 || (d.length === 12 && d.startsWith('998')); }
+function kTelKorsat() { $('kTelM').style.display = ustozLogin($('kLogin').value) || !$('kLogin').value.trim() ? '' : 'none'; }
 async function kirish() {
-  const login = $('kLogin').value.trim(), parol = $('kParol').value;
+  const login = $('kLogin').value.trim(), parol = $('kParol').value, tel = $('kTel').value.trim();
   if (!login || !parol) { $('kXabar').textContent = 'Login va parolni yozing'; return; }
+  if (ustozLogin(login) && !telTekshir(tel)) { $('kXabar').textContent = tel ? 'Telefon raqami noto‘g‘ri (+998 XX XXX XX XX)' : 'Telefon raqamingizni kiriting'; $('kTel').focus(); return; }
   $('kBtn').disabled = true; $('kXabar').textContent = '';
-  const d = await api('kirish', { login, parol });
+  const d = await api('kirish', ustozLogin(login) ? { login, parol, tel } : { login, parol });
   $('kBtn').disabled = false;
-  if (!d.ok) { $('kXabar').textContent = d.yoqilgan === false ? 'Baza (D1) hali ulanmagan — admin sozlashi kerak.' : (d.xato || 'Kirib bo‘lmadi'); return; }
+  if (!d.ok) { $('kXabar').textContent = d.yoqilgan === false ? 'Baza (D1) hali ulanmagan — admin sozlashi kerak.' : (d.xato || 'Kirib bo‘lmadi'); if (d.telKerak) { $('kTelM').style.display = ''; $('kTel').focus(); } return; }
+  if (ustozLogin(login)) try { localStorage.setItem(TELKEY, tel); } catch (e) {}
   TOKEN = d.token;
   try { localStorage.setItem(TKEY, TOKEN); } catch (e) {}
   $('kParol').value = '';
@@ -7527,12 +7549,26 @@ function parolKoz(b) {
   i.focus();
 }
 async function chiqish() { await api('chiqish', {}); chiqildi(); }
-['kLogin', 'kParol'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') kirish(); }));
+['kLogin', 'kParol', 'kTel'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') kirish(); }));
+$('kLogin').addEventListener('input', kTelKorsat);
+$('tTel').addEventListener('keydown', e => { if (e.key === 'Enter') telSaqla(); });
+try { $('kTel').value = $('tTel').value = localStorage.getItem(TELKEY) || ''; } catch (e) {}
+async function telSaqla() {
+  const tel = $('tTel').value.trim();
+  if (!telTekshir(tel)) { $('tXabar').textContent = tel ? 'Telefon raqami noto‘g‘ri (+998 XX XXX XX XX)' : 'Telefon raqamingizni kiriting'; return; }
+  $('tBtn').disabled = true; $('tXabar').textContent = '';
+  const d = await api('mening-tel', { tel });
+  $('tBtn').disabled = false;
+  if (!d.ok) { $('tXabar').textContent = d.xato || 'Saqlanmadi'; return; }
+  try { localStorage.setItem(TELKEY, tel); } catch (e) {}
+  boshla();
+}
 
 async function boshla() {
   if (!TOKEN) return ekran('eKirish');
   const d = await api('kabinet?tashrif=1');               // ustoz kirgani «tashrif» botiga (serverda, admin emas)
   if (!d.ok) { if (!d.kirish) { $('kXabar').textContent = d.xato || ''; } return chiqildi(); }
+  if (d.telKerak) { $('chiqBtn').style.display = 'none'; ekran('eTel'); $('tTel').focus(); return; }
   KIM = d;
   $('chiqBtn').style.display = ''; $('yangBtn').style.display = '';
   ekran('eAsosiy');
@@ -7966,7 +8002,7 @@ const kutNishon = k => { const n = KIM && KIM.kutilgan && KIM.kutilgan[k]; retur
 function ustozlarChiz(el) {
   const u = KIM.ustozlar || [], g = KIM.guruhlar;
   el.innerHTML = `<div class="boshqaruv"><div><div class="karta" id="usSorovlar" style="margin-bottom:14px;display:none"></div><div class="karta"><h3>Ustozlar (${u.length})</h3>
-      ${u.length ? u.map(x => `<div class="qator"><div class="n">${esc(x.nom)}<small>login: ${esc(x.login)} · ${x.guruhlar.length ? x.guruhlar.map(id => { const y = g.find(z => z.id === id); return esc(y ? (univQisqa(y.univ) ? univQisqa(y.univ) + ' ' : '') + y.nom : '?'); }).join(', ') : 'guruh yo‘q'}</small></div>
+      ${u.length ? u.map(x => `<div class="qator"><div class="n">${esc(x.nom)}<small>login: ${esc(x.login)}${x.tel ? ` · 📞 <a href="tel:${esc(x.tel)}" style="color:inherit">${esc(x.tel)}</a>` : ' · 📞 —'} · ${x.guruhlar.length ? x.guruhlar.map(id => { const y = g.find(z => z.id === id); return esc(y ? (univQisqa(y.univ) ? univQisqa(y.univ) + ' ' : '') + y.nom : '?'); }).join(', ') : 'guruh yo‘q'}</small></div>
         <button class="kichik-btn" onclick="ustozForma('${esc(x.login)}')">Tahrirlash</button></div>`).join('') : '<div class="bosh-bosh" style="padding:16px">Hali ustoz yo‘q</div>'}
       <button class="asosiy-btn" style="margin-top:12px" onclick="ustozForma('')">+ Yangi ustoz</button></div></div>
     <div class="karta" id="ustozForma" style="display:none"></div></div>`;
@@ -7980,7 +8016,7 @@ async function usSorovlarYukla() {
   el.style.display = r.length ? '' : 'none';
   el.innerHTML = `<h3>🙋 Ustozlik so‘rovlari (${r.length})</h3>
     <p class="izoh" style="margin:0 0 8px">Tanimagan ustoz bo‘lsa — telefon qilib, qaysi universitetdan ekanini aniqlang, keyin login bering.</p>` +
-    r.map(x => `<div class="qator us-q"><div class="n">${esc(x.ism)}<small>📞 <a href="tel:${esc(x.tel)}">${esc(x.tel)}</a> · 🎓 ${esc(x.univ || '—')} · ${tk(x.vaqt)}</small>
+    r.map(x => `<div class="qator us-q"><div class="n">${esc(x.ism)}<small>📞 <a href="tel:${esc(x.tel)}" style="color:inherit">${esc(x.tel)}</a> · 🎓 ${esc(x.univ || '—')} · ${tk(x.vaqt)}</small>
       ${x.izoh ? `<small>${esc(x.izoh)}</small>` : ''}</div>
       <button class="kichik-btn" onclick="usLoginBer(${x.id})">➕ Login berish</button><button class="kichik-btn" style="color:var(--red)" onclick="usSorovOchir(${x.id})">O‘chirish</button></div>`).join('');
   el._r = r;

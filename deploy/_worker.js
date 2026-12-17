@@ -1433,6 +1433,8 @@ const SXEMA = [
 ];
 // keyin qo'shilgan ustunlar: eski bazada yo'q bo'lsa qo'shiladi («duplicate column» — bor degani)
 const USTUNLAR = [`ALTER TABLE guruhlar ADD COLUMN kurs INTEGER NOT NULL DEFAULT 0`,
+  // ustozning telefon raqami (kabinetga kirishda so'raladi)
+  `ALTER TABLE ustozlar ADD COLUMN tel TEXT`, `ALTER TABLE ustozlar ADD COLUMN tel_vaqt TEXT`,
   `ALTER TABLE oyin_oyinchi ADD COLUMN avatar TEXT`,
   // chat: xabarni tahrirlash/o'chirish (kalit — yozgan qurilmaning maxfiy kaliti, sha256)
   `ALTER TABLE chat ADD COLUMN kalit TEXT`, `ALTER TABLE chat ADD COLUMN login TEXT`,
@@ -1540,8 +1542,8 @@ async function kimSorayapti(request, url, db) {
       AND a.holat = 'tasdiqlangan' WHERE g.sardor_tel = ?`).bind(s.login).first();
     return g ? { login: s.login, rol: 'sardor', nom: ((g.ism || '') + ' ' + (g.familiya || '')).trim() + ' · ' + g.nom + ' sardori', gid: g.id, token: t } : null;
   }
-  const u = await db.prepare('SELECT login, nom FROM ustozlar WHERE login = ?').bind(s.login).first();
-  return u ? { login: u.login, rol: 'ustoz', nom: u.nom, token: t } : null;
+  const u = await db.prepare('SELECT login, nom, tel FROM ustozlar WHERE login = ?').bind(s.login).first();
+  return u ? { login: u.login, rol: 'ustoz', nom: u.nom, tel: u.tel || '', token: t } : null;
 }
 // sardor kabinetda faqat shularni qila oladi (o'z guruhi doirasida)
 const SARDOR_YOL = new Set(['chiqish', 'kabinet', 'guruh', 'natijalar', 'csv', 'kurs', 'xatolar', 'sorovlar', 'liga', 'guruh-elon',
@@ -1627,7 +1629,7 @@ async function kabinetTashrif(env, db, kim, guruhlar) {
     await db.prepare('INSERT INTO sozlama (kalit, qiymat) VALUES (?, ?) ON CONFLICT(kalit) DO UPDATE SET qiymat = excluded.qiymat').bind(k, String(Date.now())).run();
     const gr = (guruhlar || []).map(g => g.nom).slice(0, 20).join(', ');
     const text = yorliqli((kim.rol === 'sardor' ? '⭐ <b>Sardor kabinetga kirdi</b>' : '🧑‍🏫 <b>Ustoz kabinetiga kirdi</b>') + '\n\n' +
-      `👤 ${tgEsc(kim.nom)}` + (kim.rol === 'ustoz' ? ` (${tgEsc(kim.login)})` : `\n📞 ${tgEsc(kim.login)}`) + '\n' +
+      `👤 ${tgEsc(kim.nom)}` + (kim.rol === 'ustoz' ? ` (${tgEsc(kim.login)})` + (kim.tel ? `\n📞 ${tgEsc(kim.tel)}` : '') : `\n📞 ${tgEsc(kim.login)}`) + '\n' +
       (gr ? `👥 Guruhlari: ${tgEsc(gr)}\n` : '') + `🕒 ${vaqtMatni()}`);
     await fetch(`https://api.telegram.org/bot${tashrifToken(env)}/sendMessage`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat(env), text, parse_mode: 'HTML' }) });
@@ -1814,6 +1816,12 @@ async function guruhApi(request, url, env) {
         if (u && tengmi(await parolXesh(parol, u.tuz), u.xesh)) rol = 'ustoz';
       }
       if (!rol) return json({ ok: false, xato: 'Login yoki parol noto‘g‘ri' }, 403);
+      if (rol === 'ustoz') {
+        // ustoz telefon raqamini bermasa kabinetga kirmaydi; raqam bazada saqlanadi (admin ko'radi)
+        const tel = telNorm(d.tel);
+        if (!tel) return json({ ok: false, telKerak: true, xato: d.tel ? 'Telefon raqami noto‘g‘ri (+998 XX XXX XX XX)' : 'Telefon raqamingizni kiriting' }, 400);
+        await db.prepare('UPDATE ustozlar SET tel = ?, tel_vaqt = ? WHERE login = ?').bind(tel, hozirIso(), login).run();
+      }
       const t = tasodifiy(24);
       await db.prepare('DELETE FROM sessiyalar WHERE tugash < ?').bind(hozirIso()).run();
       await db.prepare('INSERT INTO sessiyalar (token, login, rol, tugash) VALUES (?, ?, ?, ?)')
@@ -1831,16 +1839,25 @@ async function guruhApi(request, url, env) {
       await db.prepare('DELETE FROM sessiyalar WHERE token = ?').bind(kim.token).run();
       return json({ ok: true });
     }
+    // oldin kirib qolgan (telefoni yo'q) ustoz raqamini shu yerda beradi
+    if (yol === 'mening-tel' && request.method === 'POST') {
+      if (kim.rol !== 'ustoz') return json({ ok: false, xato: 'faqat ustoz uchun' }, 403);
+      const tel = telNorm(d.tel);
+      if (!tel) return json({ ok: false, xato: 'Telefon raqami noto‘g‘ri (+998 XX XXX XX XX)' }, 400);
+      await db.prepare('UPDATE ustozlar SET tel = ?, tel_vaqt = ? WHERE login = ?').bind(tel, hozirIso(), kim.login).run();
+      return json({ ok: true, tel });
+    }
     if (yol === 'kabinet') {
       const javob = { ok: true, rol: kim.rol, nom: kim.nom, login: kim.login, guruhlar: await ustozGuruhlari(db, kim), universitetlar: kim.rol === 'admin' ? univRoyxat().concat(UNIV_DB.filter(u => u.holat === 'kutilmoqda')
         .map(u => ({ kod: u.kod, nom: '⏳ ' + u.nom, qisqa: '⏳ ' + (u.qisqa || u.nom) }))) : univRoyxat() };
       if (kim.rol === 'sardor') javob.gid = kim.gid;
+      if (kim.rol === 'ustoz') { javob.tel = kim.tel; if (!kim.tel) javob.telKerak = true; }
       // ustoz (sardor ham) kabinetga kirdi — «tashrif» botiga (admin o'zi kirgani yuborilmaydi)
       if (url.searchParams.get('tashrif') === '1' && kim.rol !== 'admin') await kabinetTashrif(env, db, kim, javob.guruhlar);
       if (admin) {
-        const u = (await db.prepare('SELECT login, nom FROM ustozlar ORDER BY nom').all()).results || [];
+        const u = (await db.prepare('SELECT login, nom, tel FROM ustozlar ORDER BY nom').all()).results || [];
         const ug = (await db.prepare('SELECT login, guruh_id FROM ustoz_guruh').all()).results || [];
-        javob.ustozlar = u.map(x => ({ login: x.login, nom: x.nom, guruhlar: ug.filter(y => y.login === x.login).map(y => y.guruh_id) }));
+        javob.ustozlar = u.map(x => ({ login: x.login, nom: x.nom, tel: x.tel || '', guruhlar: ug.filter(y => y.login === x.login).map(y => y.guruh_id) }));
         javob.parolBor = !!env.KABINET_PAROL;
         javob.kutilgan = { univ: UNIV_DB.filter(u => u.holat === 'kutilmoqda').length,
           ustoz: (await db.prepare('SELECT COUNT(*) AS n FROM ustoz_sorov').first()).n,

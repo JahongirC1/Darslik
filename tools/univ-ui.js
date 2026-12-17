@@ -64,7 +64,7 @@ const rasm = async (p, n) => { if (OUT) { await p.waitForTimeout(300); await p.s
   ok('«Login berish» — forma ism va login bilan to‘ldi', await A.inputValue('#uNom') === 'Nodira Ergasheva' && await A.inputValue('#uLogin') === 'nodira');
   await A.fill('#uParol', 'parol-1234'); await A.click('#ustozForma .asosiy-btn'); await A.waitForTimeout(1500);
   ok('ustoz saqlandi, so‘rov o‘chdi', !!db.prepare("SELECT 1 FROM ustozlar WHERE login = 'nodira'").get() && db.prepare('SELECT COUNT(*) AS n FROM ustoz_sorov').get().n === 0);
-  const K = await (await fetch(U + 'api/g/kirish', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ login: 'nodira', parol: 'parol-1234' }) })).json();
+  const K = await (await fetch(U + 'api/g/kirish', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ login: 'nodira', parol: 'parol-1234', tel: '+998901112233' }) })).json();
   ok('yangi ustoz shu login-parol bilan kira oladi', K.ok && !!K.token);
   await A.click('.tab:has-text("Guruhlarni boshqarish")'); await A.waitForSelector('#univTak .un-q', { timeout: 5000 });
   ok('Guruhlarni boshqarish: universitet taklifi (1 guruh, 1 talaba)', /Qarshi davlat universiteti/.test(await A.inputValue('#univTak .un-nom')) && /1 ta guruh · 1 ta talaba/.test(await matn(A, '#univTak')));
