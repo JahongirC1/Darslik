@@ -10,9 +10,9 @@ function soxtaKV() {
   return {
     async get(k, t) { const x = m.get(k); if (!x) return null; return t === 'json' ? JSON.parse(x.v) : x.v; },
     async getWithMetadata(k) { const x = m.get(k); return x ? { value: x.v, metadata: x.meta } : { value: null, metadata: null }; },
-    async put(k, v, o) { m.set(k, { v: String(v), meta: (o && o.metadata) || null }); },
+    async put(k, v, o) { m.set(k, { v: String(v), meta: (o && o.metadata) || null, exp: o && o.expirationTtl ? Math.floor(Date.now() / 1000) + o.expirationTtl : undefined }); },
     async delete(k) { m.delete(k); },
-    async list(o) { const p = (o && o.prefix) || ''; return { keys: [...m.keys()].filter(k => k.startsWith(p)).sort().map(name => ({ name, metadata: m.get(name).meta })), list_complete: true }; },
+    async list(o) { const p = (o && o.prefix) || ''; return { keys: [...m.keys()].filter(k => k.startsWith(p)).sort().map(name => Object.assign({ name, metadata: m.get(name).meta }, m.get(name).exp ? { expiration: m.get(name).exp } : {})), list_complete: true }; },
     _m: m
   };
 }
@@ -48,6 +48,7 @@ async function ishgaTushir({ papka, env } = {}) {
     if (s.startsWith('https://api.telegram.org/')) {
       let b = {}; try { b = JSON.parse((o && o.body) || '{}'); } catch (e) {}
       telegram.push(Object.assign(b, { _url: s }));
+      if (globalThis.__tgXato && globalThis.__tgXato(b, s)) return new Response(JSON.stringify({ ok: false, description: 'Bad Request: chat not found' }), { headers: { 'Content-Type': 'application/json' } });
       return new Response(JSON.stringify({ ok: true, result: { message_id: ++id, username: 'sinov_bot' } }), { headers: { 'Content-Type': 'application/json' } });
     }
     if (/^https:\/\/(fcm\.googleapis\.com|[a-z.]*push\.apple\.com|updates\.push\.services\.mozilla\.com)/.test(s)) return new Response('', { status: 201 });

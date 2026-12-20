@@ -722,11 +722,45 @@ async function botHolat(url, env) {
       body: JSON.stringify({ chat_id: chat(env), text: '🔧 To‘lovlar boti tekshirildi — xabar yetib keldi.' })
     })).json();
     chiq.chatga_yuborish = t.ok ? 'ishladi' : 'ISHLAMADI: ' + t.description;
+    if (env.DB) Object.assign(chiq, await tolovQaydlari(env));
     if (!t.ok) chiq.maslahat = 'To‘lovlar botiga /start bosilmagan yoki CHAT_ID noto‘g‘ri';
   } catch (e) {
     chiq.xato = String((e && e.message) || e).slice(0, 200);
   }
   return json(chiq);
+}
+
+/* To'lov botiga kim, qachon yozgani (eng yangisi birinchi):
+   · tolov_kelganlar — har bir chek/xabar (yangi qayd, 90 kun), yetdi: adminga yetdimi;
+   · tolov_yetkazilganlar — avvalgi versiyadan: adminga forward qilingan xabarlar
+     (javob xaritasi «jv:tolov:<admin>:<msg>», 30 kun; vaqti — KV muddatidan).   */
+async function kvRoyxat(env, prefix, chek) {
+  const keys = []; let cursor;
+  for (let i = 0; i < chek; i++) {
+    const r = await env.DB.list(cursor ? { prefix, cursor } : { prefix });
+    keys.push(...r.keys); if (r.list_complete || !r.cursor) break; cursor = r.cursor;
+  }
+  return keys;
+}
+async function tolovQaydlari(env) {
+  const chiq = {};
+  try {
+    const o = await env.DB.get('bot:oxirgi', 'json'); if (o) chiq.tolov_oxirgi_xabar = o;
+    const x = await env.DB.get('bot:xato', 'json'); if (x) chiq.bot_oxirgi_xatosi = x;
+    const k = (await kvRoyxat(env, 'chek:', 5)).map(y => y.name).sort().reverse().slice(0, 60);
+    chiq.tolov_kelganlar = (await Promise.all(k.map(n => env.DB.get(n, 'json')))).filter(Boolean);
+    const jv = await kvRoyxat(env, 'jv:tolov:', 5), bir = new Map();
+    for (const y of jv) {
+      const [, , admin] = y.name.split(':');
+      const vaqt = y.expiration ? new Date((y.expiration - 30 * 86400) * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' (UTC)' : '?';
+      const kalit = admin + '|' + vaqt;
+      if (!bir.has(kalit)) bir.set(kalit, { vaqt, admin, nom: y.name });
+    }
+    const roy = [...bir.values()].sort((a, b) => (a.vaqt < b.vaqt ? 1 : -1)).slice(0, 60);
+    for (const y of roy) { try { const q = await env.DB.get(y.nom, 'json'); if (q) { y.kim = q.ism; y.suhbat = q.u; } } catch (e) {} delete y.nom; }
+    chiq.tolov_yetkazilganlar = roy;
+  } catch (e) { chiq.tolov_qayd_xatosi = String((e && e.message) || e).slice(0, 120); }
+  return chiq;
 }
 
 // Telegram HTML rejimida < & > belgilari xabarni buzadi: ism ichida
@@ -937,12 +971,26 @@ async function botOquvchi(env, suhbat, m, matnQator) {
   // hamma adminlarga (asosiy + yordamchilar): xabarning o'zi va izoh;
   // ikkalasiga ham «Reply» qilinsa, javob o'quvchiga boradi
   const chek = !!(m.photo || m.document);
-  await adminlargaYetkaz(env, 'tolov', m,
+  const yet = await adminlargaYetkaz(env, 'tolov', m,
     (chek ? '💳 <b>Chek keldi</b>' : '💬 <b>To‘lov botiga xabar</b>') + `\n${kim}${user}\n` +
     (tel ? `📞 ${tel}\n\nOchish uchun:\n<code>/ruxsat ${tel}</code>`
          : '\n⚠️ Telefon raqami bog‘lanmagan — raqamini so‘rang, ' +
            'so‘ng <code>/ruxsat +998…</code> deb yozing.') +
     '\n\n↩️ Javob yozish uchun shu xabarga <b>Reply</b> qiling.', kim);
+  // har bir chek/xabar 90 kun qayd qilinadi — adminga yetmasa ham yo'qolmasin (/api/bot-holat da ko'rinadi)
+  const vaqt = new Date().toISOString();
+  if (env.DB) try {
+    await env.DB.put(`chek:${vaqt}:${suhbat}`, JSON.stringify({ vaqt, suhbat, kim: [m.from && m.from.first_name, m.from && m.from.last_name].filter(Boolean).join(' '),
+      user: (m.from && m.from.username) || '', tel, turi: chek ? 'chek' : 'xabar', matn: matnQator.slice(0, 100),
+      yetdi: yet.yetdi.length > 0, xato: yet.yetmadi.join('; ') }), { expirationTtl: 90 * 86400 });
+  } catch (e) {}
+  // asosiy adminga yetmadi (CHAT_ID noto'g'ri yoki /start bosilmagan) — murojaat boti orqali ogohlantiramiz
+  if (!yet.yetdi.length && murojaatToken(env)) {
+    const ogoh = (chek ? '⚠️ <b>To‘lov botiga chek keldi, lekin asosiy adminga yetkazib bo‘lmadi!</b>' : '⚠️ <b>To‘lov botiga xabar keldi, lekin asosiy adminga yetkazib bo‘lmadi!</b>') +
+      `\n${kim}${user}` + (tel ? `\n📞 ${tel}` : '') + `\n🕒 ${vaqtMatni()}\n\nCloudflare’dagi CHAT_ID ni tekshiring, /api/bot-holat da ro‘yxati bor.`;
+    for (const a of [...new Set([String(chat(env))].concat((await yordamchilar(env)).map(x => String(x.id))).filter(Boolean))])
+      await tgSo(env, 'murojaat', 'sendMessage', { chat_id: a, text: ogoh, parse_mode: 'HTML' });
+  }
   if (await birMarta(env, 'tolov', suhbat))
     await tgYubor(env, suhbat, 'Qabul qilindi. Tekshirilgach xabar beramiz.');
 }
@@ -3699,15 +3747,18 @@ async function birMarta(env, qaysi, suhbat) {
 }
 async function adminlargaYetkaz(env, qaysi, m, izoh, ism) {
   const qiymat = JSON.stringify({ u: String(m.chat.id), ism: ism || '' });
+  const natija = { yetdi: [], yetmadi: [] };
   for (const a of await adminIdlar(env, qaysi)) {
     const f = await tgSo(env, qaysi, 'forwardMessage', { chat_id: a, from_chat_id: m.chat.id, message_id: m.message_id });
     // murojaat botida — faqat xabarning o'zi (unga Reply qilinadi); izoh faqat forward bo'lmasa
     const h = qaysi === 'murojaat' && f.ok ? {} : await tgSo(env, qaysi, 'sendMessage', Object.assign({ chat_id: a, text: izoh, parse_mode: 'HTML' },
       f.ok ? { reply_to_message_id: f.result.message_id } : {}));
+    if (f.ok || h.ok) natija.yetdi.push(a); else natija.yetmadi.push(a + ': ' + String(f.description || h.description || 'xato').slice(0, 80));
     if (!env.DB) continue;
     for (const x of [f, h]) if (x.ok && x.result && x.result.message_id)
       try { await env.DB.put(xaritaKalit(qaysi, a, x.result.message_id), qiymat, { expirationTtl: 30 * 86400 }); } catch (e) {}
   }
+  return natija;
 }
 // admin o'quvchining xabariga «Reply» qildi → o'quvchiga bot nomidan
 async function adminJavob(env, qaysi, suhbat, m, matnQator) {
