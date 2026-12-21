@@ -34,6 +34,12 @@ const ok = (n, v) => { if (!v) xato++; console.log((v ? '  ✓ ' : '  ✗ ') + n
   const y = h.tolov_yetkazilganlar || [];
   ok('yetkazilganlar (javob xaritasidan) — vaqti va kimdan', y.length === 1 && y[0].admin === '111' && y[0].kim === 'Ali Valiyev' && /UTC/.test(y[0].vaqt));
   ok('oxirgi xabar ko‘rinadi', h.tolov_oxirgi_xabar && h.tolov_oxirgi_xabar.turi === 'fayl');
+  console.log('/api/natija (sinov xabari):');
+  s.telegram.length = 0;
+  const g1 = await fetch(U + 'api/natija');
+  ok('kalitsiz ochilsa — 403, botga xabar ketmaydi', g1.status === 403 && !s.telegram.some(t => /Ulanish tekshirildi/.test(t.text || '')));
+  const g2 = await (await fetch(U + 'api/natija?key=' + K)).json();
+  ok('kalit bilan — sinov xabari ketadi', g2.ok && s.telegram.some(t => /Ulanish tekshirildi/.test(t.text || '')));
   s.close();
   console.log(xato ? `\n${xato} ta xato` : '\nhammasi joyida');
   process.exit(xato ? 1 : 0);

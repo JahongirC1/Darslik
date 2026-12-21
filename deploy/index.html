@@ -1160,7 +1160,7 @@ const YANGILIKLAR = [
   if (q.get('dev') === 'off')   { try { localStorage.removeItem(DKEY); } catch (e) {} }
   window.AU_DEV = (function () { try { return localStorage.getItem(DKEY) === '1'; } catch (e) { return false; } })();
   // build.py qo'yadi — sahifa mazmunidan olingan iz (versiya.json bilan solishtiriladi)
-  window.AU_VERSIYA = 'a2e0f8c9cd';
+  window.AU_VERSIYA = '92c83caa79';
 
   /* ---------- foydalanuvchi ---------- */
   function getUser() { try { return JSON.parse(localStorage.getItem(UKEY) || 'null'); } catch (e) { return null; } }

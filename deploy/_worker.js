@@ -47,7 +47,9 @@ export default {
     const p = url.pathname;
 
     if (p === '/api/natija') {
-      if (request.method === 'GET')  return tekshir(env);
+      // sinov xabari faqat kalit bilan: aks holda manzilni ochgan har kim (robotlar ham) botga xabar yuborardi
+      if (request.method === 'GET') return url.searchParams.get('key') === kalit(env) ? tekshir(env)
+        : json({ ok: false, xato: 'kalit kerak: /api/natija?key=…' }, 403);
       if (request.method === 'POST') return yubor(request, env);
       return json({ ok: false, xato: 'faqat GET yoki POST' }, 405);
     }
