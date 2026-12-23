@@ -548,6 +548,219 @@ const GAPLAR = window.GAPLAR = {
     { n: 'm22-15', ar: 'وكذلك كتب في هذه الفترة مؤلفته العلمية المكرسة لمقارنة اللغتين التركية والفارسية وتسمى رسالته هذه ب«محاكمة اللغتين».', uz: 'Shuningdek, bu davrda turkiy va fors tillarini qiyoslashga bag‘ishlangan ilmiy asarini yozdi, bu risolasi «Muhokamat ul-lug‘atayn» deb ataladi.' },
     { n: 'm22-16', ar: 'وهذه الرسالة لها أهمية بالغة في دراسة تأريخ اللغة الأوزبكية.', uz: 'Bu risola o‘zbek tili tarixini o‘rganishda katta ahamiyatga ega.' },
     { n: 'm22-17', ar: 'وتوفي الشاعر نوائي في مدينة هرات في الثالث من يناير عام ألف وخمس مائة وواحد بعد أن ترك لنا حوالي أربعين مؤلفة أدبية وعلمية وأخلاقية.', uz: 'Shoir Navoiy bizga qirqqa yaqin adabiy, ilmiy va axloqiy asar qoldirib, bir ming besh yuz birinchi yil uchinchi yanvarda Hirot shahrida vafot etdi.' }
+  ],
+  23: [
+    // 617-mashq (1–10 gacha sonlar)
+    { n: '617-1', ar: 'عائلتنا عبارة عن ثمانية أشخاص.', uz: 'Oilamiz sakkiz kishidan iborat.' },
+    { n: '617-2', ar: 'في مجموعتنا سبعة طلاب وتسع طالبات.', uz: 'Guruhimizda yettita talaba yigit va to‘qqizta talaba qiz bor.' },
+    { n: '617-3', ar: 'قرأت هذا النص خمس مرات وحفظته عن ظهر قلبي.', uz: 'Bu matnni besh marta o‘qib, yod oldim.' },
+    { n: '617-4', ar: 'جاء إلى بيتنا اليوم ثلاث جرائد وأربع مجلات.', uz: 'Bugun uyimizga uchta gazeta va to‘rtta jurnal keldi.' },
+    { n: '617-5', ar: 'اشتريت من دكان الصحف مجلة واحدة وجريدتين اثنتين.', uz: 'Gazeta do‘konidan bitta jurnal va ikkita gazeta sotib oldim.' },
+    { n: '617-6', ar: 'أختي أصغر مني بخمس سنوات.', uz: 'Singlim mendan besh yosh kichik.' },
+    { n: '617-7', ar: 'يعمل أبونا في مصنع الطائرات منذ عشر سنوات.', uz: 'Otamiz o‘n yildan beri samolyot zavodida ishlaydi.' },
+    { n: '617-8', ar: 'تدرس أختي الكبيرة اللغتين العربية والفارسية في معهد الاستشراق بطشقند أما أختي الصغيرة فتكون بعد ثلاث سنوات طالبة بجامعة أوزبكستان الأهلية.', uz: 'Opam Toshkentdagi Sharqshunoslik institutida arab va fors tillarini o‘qiydi, singlim esa uch yildan keyin O‘zbekiston Milliy universiteti talabasi bo‘ladi.' },
+    { n: '617-9', ar: 'جرح مالك جرحا بليغا وبقي تحت العلاج ستة أشهر كاملة، منها ثلاثة في بيت العجوز صائغة الفخار.', uz: 'Molik og‘ir yaralandi va roppa-rosa olti oy davolanishda qoldi, shundan uch oyi kulol kampirning uyida o‘tdi.' },
+    { n: '617-10', ar: 'أنواع القهوة ثلاثة: قهوة «موز» بها قليل جدا من السكر وقهوة «قدقد» يتساوى فيها مثقالا السكر واللبن وقهوة حلوة.', uz: 'Qahvaning turi uchta: shakari juda oz «muz» qahvasi, shakar bilan sut teng miqdorda bo‘ladigan «qadqad» qahvasi va shirin qahva.' },
+    { n: '617-11', ar: 'القرية غافية بين أحضان الجبال وسكانها نيام ولكن جدتي لم تستطع نوما وتقلبت عشرات المرات في فراشها.', uz: 'Qishloq tog‘lar qo‘ynida mudrab yotibdi, aholisi uxlagan, lekin buvim uxlay olmadi va to‘shagida o‘nlab marta u yoqdan bu yoqqa ag‘darildi.' },
+    { n: '617-12', ar: 'كان الموقد حفرة صغيرة في الأرض بزاوية البيت وإلى جانبه أثافي ثلاث لا تزال نظيفة.', uz: 'O‘choq uyning burchagidagi yerda kichik chuqur edi, uning yonida hali ham toza turgan uchta o‘choqtosh bor edi.' },
+    // 619-mashq (o‘zbekchadan arabchaga — arabchasini dastur yozgan)
+    { n: '619-1', t: 1, ar: 'ترجم الطلاب أمس أربع مقالات من هذه المجلة.', uz: 'Talabalar kecha bu jurnaldan to‘rtta maqolani tarjima qildilar.' },
+    { n: '619-2', t: 1, ar: 'قمنا بستة تمارين لهذا الدرس الصعب.', uz: 'Biz bu qiyin darsning oltita mashqini bajardik.' },
+    { n: '619-3', t: 1, ar: 'شربت في الصباح فنجانين من الحليب المغلي.', uz: 'Men ertalab ikki piyola qaynatilgan sut ichdim.' },
+    { n: '619-4', t: 1, ar: 'قرأ صديقي الجمل التسع في هذا التمرين في ثلاث دقائق.', uz: 'Do‘stim bu mashqdagi to‘qqizta gapni uch minutda o‘qib bo‘ldi.' },
+    { n: '619-5', t: 1, ar: 'أقام أخي في مدينة الإسكندرية خمسة أيام.', uz: 'Akam Iskandariya shahrida besh kun turdi.' },
+    { n: '619-6', t: 1, ar: 'على هذه الطاولة سبع جرائد عربية وثلاث جرائد إنجليزية.', uz: 'Bu stol ustida yettita arabcha va uchta inglizcha gazeta turibdi.' },
+    { n: '619-7', t: 1, ar: 'يدرس كل طالب في الجامعة أربع سنوات ابتداء من هذا العام.', uz: 'Har bir talaba universitetda bu yildan boshlab to‘rt yil o‘qiydi.' },
+    { n: '619-8', t: 1, ar: 'في مجموعتنا الآن خمسة طلاب وثماني طالبات.', uz: 'Guruhimizda hozir besh nafar talaba va sakkiz nafar talaba qiz bor.' },
+    { n: '619-9', t: 1, ar: 'لا أحد في شقة صديقي الآن، فقد ذهبوا جميعا إلى العمل والدراسة.', uz: 'Do‘stimning kvartirasida hozir hech kim yo‘q. Hammalari ishga va o‘qishga ketishgan.' },
+    { n: '619-10', t: 1, ar: 'هل قابلت أحدا في الطريق؟ - لا، لم أقابل أحدا في الطريق.', uz: '– Yo‘lda biror kishini uchratdingizmi? – Yo‘q, yo‘lda men hech kimni uchratmadim.' },
+    { n: '619-11', t: 1, ar: 'سأخبركم بذلك بعد ساعتين.', uz: 'Bu haqida men sizlarga ikki soatdan keyin aytib beraman.' },
+    { n: '619-12', t: 1, ar: 'سيدق الجرس للدروس بعد خمس دقائق.', uz: 'Besh minutdan keyin darslarga qo‘ng‘iroq chalinadi.' },
+    // 623-mashq (11–99 gacha sonlar)
+    { n: '623-1', ar: 'في هذا الكتاب المدرسي ثماني عشرة حكاية صغيرة.', uz: 'Bu darslikda o‘n sakkizta kichik hikoya bor.' },
+    { n: '623-2', ar: 'في تلك المدينة ثلاث مكتبات وأربع وستون مدرسة ثانوية ومسرحان وعدة دور سينما.', uz: 'U shaharda uchta kutubxona, oltmish to‘rtta o‘rta maktab, ikkita teatr va bir nechta kinoteatr bor.' },
+    { n: '623-3', ar: 'في السنة الماضية قرأنا من هذا الكتاب المدرسي سبعة وأربعين درسا.', uz: 'O‘tgan yili bu darslikdan qirq yettita darsni o‘qidik.' },
+    { n: '623-4', ar: 'سأل صديقي المعلم عن أربع وعشرين سؤالا.', uz: 'Do‘stim o‘qituvchidan yigirma to‘rtta savol so‘radi.' },
+    { n: '623-5', ar: 'سمعت من أخي الكبير أن أستاذنا كتب في هذه السنة اثنتي عشرة مقالة مهمة في المجلات العلمية المختلفة.', uz: 'Akamdan ustozimiz bu yil turli ilmiy jurnallarda o‘n ikkita muhim maqola yozganini eshitdim.' },
+    { n: '623-6', ar: 'عمر والدي الآن اثنتان وخمسون سنة.', uz: 'Otamning yoshi hozir ellik ikkida.' },
+    { n: '623-7', ar: 'كل يوم في كليتنا أربعة دروس.', uz: 'Fakultetimizda har kuni to‘rtta dars bo‘ladi.' },
+    { n: '623-8', ar: 'في كل درس ثمانون دقيقة.', uz: 'Har bir dars sakson daqiqa.' },
+    { n: '623-9', ar: 'توجد في هذا الدرس سبع وأربعون كلمة وخمس عشرة عبارة عربية وأحد عشر تمرينا نحويا وصرفيا.', uz: 'Bu darsda qirq yettita so‘z, o‘n beshta arabcha ibora va o‘n bitta sintaksis va morfologiya mashqi bor.' },
+    { n: '623-10', ar: 'حصل خمسة وثلاثون تلميذا على رخص القيادة.', uz: 'O‘ttiz beshta o‘quvchi haydovchilik guvohnomasini oldi.' },
+    { n: '623-11', ar: 'أقصر شهور السنة هو شباط (فبراير) وفيه ثمانية وعشرون أو تسعة وعشرون يوما.', uz: 'Yilning eng qisqa oyi fevral bo‘lib, unda yigirma sakkiz yoki yigirma to‘qqiz kun bor.' },
+    { n: '623-12', ar: 'في هذا الشارع الكبير تسعة وتسعون بيتا ضخما.', uz: 'Bu katta ko‘chada to‘qson to‘qqizta katta uy bor.' },
+    { n: '623-13', ar: 'درسنا اليوم في الدرس ثماني عشرة كلمة عربية جديدة.', uz: 'Bugun darsda o‘n sakkizta yangi arabcha so‘zni o‘rgandik.' },
+    { n: '623-14', ar: 'قرأنا في هذا الكتاب المدرسي خمسة عشر درسا.', uz: 'Bu darslikda o‘n beshta darsni o‘qidik.' },
+    { n: '623-15', ar: 'كان المكان المعين يبعد عن المدينة حوالي خمسة عشر كيلومترا.', uz: 'Belgilangan joy shahardan o‘n besh kilometrcha uzoqda edi.' },
+    { n: '623-16', ar: 'لم تكن سن صديقي تتجاوز ثمانيا وعشرين سنة.', uz: 'Do‘stimning yoshi yigirma sakkizdan oshmagan edi.' },
+    { n: '623-17', ar: 'ابن عشرين رأى بالأمس على الينبوع صبية جالسة بين الصبايا فأحبها.', uz: 'Yigirma yoshli yigit kecha buloq boshida qizlar orasida o‘tirgan bir qizni ko‘rib, uni sevib qoldi.' },
+    { n: '623-18', ar: 'قد سرت خمسا وعشرين مرة حول الشمس ولا أدري كم مرة سار القمر حولي.', uz: 'Men quyosh atrofida yigirma besh marta aylandim, oy mening atrofimda necha marta aylanganini bilmayman.' },
+    // 625-mashq (o‘zbekchadan arabchaga — arabchasini dastur yozgan)
+    { n: '625-1', t: 1, ar: 'ارتفعت درجة الحرارة اليوم في مدينتنا إلى تسع وثلاثين درجة.', uz: 'Bugun shahrimizda havo harorati o‘ttiz to‘qqiz darajaga ko‘tarildi.' },
+    { n: '625-2', t: 1, ar: 'في هذا المبنى ثلاث وأربعون شقة.', uz: 'Bu binoda qirq uchta kvartira bor.' },
+    { n: '625-3', t: 1, ar: 'اشترينا أمس من المتجر اثني عشر كرسيا وأريكة ومرآة للغرفة الكبيرة.', uz: 'Katta xonadagi o‘n ikkita stulni, divanni va oynani magazindan kecha sotib oldik.' },
+    { n: '625-4', t: 1, ar: 'حفظت صديقتي اليوم اثنتين وثلاثين كلمة جديدة.', uz: 'Dugonam bugun o‘ttiz ikkita yangi so‘z yod oldi.' },
+    { n: '625-5', t: 1, ar: 'يتكون اليوم الواحد من أربع وعشرين ساعة.', uz: 'Bir kun yigirma to‘rt soatdan iborat.' },
+    { n: '625-6', t: 1, ar: 'في بعض الشهور ثلاثون يوما وفي بعضها واحد وثلاثون يوما.', uz: 'Ayrim oylarda o‘ttiz kun, ayrimlarida esa o‘ttiz bir kun bor.' },
+    { n: '625-7', t: 1, ar: 'ربى جارنا اثني عشر ولدا.', uz: 'Bizning yon qo‘shnimiz o‘n ikki farzandni tarbiyalagan.' },
+    { n: '625-8', t: 1, ar: 'أحضر أخي أمس لأولاده من السوق أربعة وستين دفترا.', uz: 'Akam kecha farzandlariga bozordan oltmish to‘rtta daftar olib keldi.' },
+    { n: '625-9', t: 1, ar: 'في هذا النص من الكتاب المدرسي ست وثلاثون كلمة مجهولة.', uz: 'Darslikdagi bu matnda o‘ttiz oltita noma’lum so‘z bor.' },
+    { n: '625-10', t: 1, ar: 'يسكن في هذا المبنى المتعدد الطوابق تسعة وستون شخصا.', uz: 'Ko‘p qavatli bu binoda oltmish to‘qqizta odam yashaydi.' },
+    { n: '625-11', t: 1, ar: 'صفق المشاهدون لهذه الأغنية من المطربة حوالي خمس عشرة دقيقة.', uz: 'Tomoshabinlar xonanda ayolning bu ashulasiga taxminan o‘n besh minut qarsak chaldilar.' },
+    { n: '625-12', t: 1, ar: 'قبل في مصنع تكرير النفط خمسة وأربعون عاملا جديدا آخر.', uz: 'Neftni qayta ishlash zavodiga yana qirq beshta yangi ishchi qabul qilindi.' },
+    { n: '625-13', t: 1, ar: 'تدرس في سنتنا الآن ثمان وستون طالبة وكان عددهن في بداية السنة أربعا وسبعين.', uz: 'Bizning kursimizda hozir oltmish sakkizta talaba qiz o‘qiydi, yil boshida ularning soni yetmish to‘rtta edi.' },
+    { n: '625-14', t: 1, ar: 'سيبدأ المؤتمر العلمي النظري المكرس لذكرى الأمير تيمور في جامعتنا بعد ثلاثة عشر يوما.', uz: 'Amir Temur xotirasiga bag‘ishlangan ilmiy-nazariy konferensiya universitetimizda o‘n uch kundan keyin boshlanadi.' },
+    { n: '625-15', t: 1, ar: 'يمكنك أن تستمع إلى إذاعات البلدان العربية كل يوم على الموجات القصيرة بطول واحد وثلاثين وخمسة وعشرين مترا.', uz: 'Arab mamlakatlari radioeshittirishlarini o‘ttiz bir va yigirma besh metrli to‘lqinlarda har kuni eshitishingiz mumkin.' },
+    { n: '625-16', t: 1, ar: 'قرأت ثلاثا وثمانين صفحة من القصة الجديدة لهذا الكاتب المشهور في أربع عشرة دقيقة.', uz: 'Bu mashhur yozuvchining yangi qissasidan sakson uch betni o‘n to‘rt minut ichida o‘qib bo‘ldim.' },
+    // 627-mashq (suhbat: Ahmad Shavqiy)
+    { n: 'd627-1', k: 'Ulug‘bek', ar: 'إنني أود أن أمتحنك يا نجيب كطالب مجتهد مصري، من هو أحمد شوقي؟', uz: 'Najib, seni tirishqoq misrlik talaba sifatida sinab ko‘rmoqchiman: Ahmad Shavqiy kim?' },
+    { n: 'd627-2', k: 'Najib', ar: 'أحمد شوقي هو شاعر مصري مشهور جدا.', uz: 'Ahmad Shavqiy juda mashhur misrlik shoir.' },
+    { n: 'd627-3', k: 'Ulug‘bek', ar: 'هل له لقب أدبي؟', uz: 'Uning adabiy taxallusi bormi?' },
+    { n: 'd627-4', k: 'Najib', ar: 'نعم، له لقب أدبي وهو أمير الشعراء.', uz: 'Ha, uning adabiy taxallusi bor, u «Shoirlar amiri».' },
+    { n: 'd627-5', k: 'Ulug‘bek', ar: 'لماذا هو يسمى بهذا اللقب؟', uz: 'Nega u bu taxallus bilan ataladi?' },
+    { n: 'd627-6', k: 'Najib', ar: 'لأنه أشهر وأفذ شاعر مصري.', uz: 'Chunki u eng mashhur va eng buyuk misrlik shoir.' },
+    { n: 'd627-7', k: 'Ulug‘bek', ar: 'أين ومتى ولد أحمد شوقي؟', uz: 'Ahmad Shavqiy qayerda va qachon tug‘ilgan?' },
+    { n: 'd627-8', k: 'Najib', ar: 'إنه ولد عام ١٨٦٨ م في القاهرة.', uz: 'U milodiy 1868-yilda Qohirada tug‘ilgan.' },
+    { n: 'd627-9', k: 'Ulug‘bek', ar: 'وأين تعلم؟', uz: 'Qayerda o‘qigan?' },
+    { n: 'd627-10', k: 'Najib', ar: 'تعلم أولا في القاهرة ثم سافر إلى فرنسا وواصل دراسته.', uz: 'Avval Qohirada o‘qigan, keyin Fransiyaga borib, o‘qishini davom ettirgan.' },
+    { n: 'd627-11', k: 'Ulug‘bek', ar: 'هل هو زار البلدان الأخرى أيضا؟', uz: 'U boshqa mamlakatlarga ham borganmi?' },
+    { n: 'd627-12', k: 'Najib', ar: 'زار أحمد شوقي إنكلترا والجزائر وإسبانيا.', uz: 'Ahmad Shavqiy Angliya, Jazoir va Ispaniyaga borgan.' },
+    { n: 'd627-13', k: 'Ulug‘bek', ar: 'ما اسم ديوانه الشعري؟', uz: 'Uning she’rlar devonining nomi nima?' },
+    { n: 'd627-14', k: 'Najib', ar: 'يسمى ديوانه ب«الشوقيات» ويضم ديوانه هذا معظم أشعاره الشهيرة.', uz: 'Uning devoni «Ash-Shavqiyyot» deb ataladi, bu devonda uning mashhur she’rlarining aksariyati jamlangan.' },
+    { n: 'd627-15', k: 'Ulug‘bek', ar: 'هل له مسرحيات أيضا؟', uz: 'Uning pyesalari ham bormi?' },
+    { n: 'd627-16', k: 'Najib', ar: 'نعم، له عدة مسرحيات.', uz: 'Ha, uning bir nechta pyesasi bor.' },
+    { n: 'd627-17', k: 'Ulug‘bek', ar: 'وما اسم قصيدته عن سيدنا محمد صلى الله عليه وسلم؟', uz: 'Sayyidimiz Muhammad (sollallohu alayhi va sallam) haqidagi qasidasining nomi nima?' },
+    { n: 'd627-18', k: 'Najib', ar: 'إنها تسمى «نهج البردة» وهذه القصيدة لا تزال في أفواه المصريين والعرب جميعا لأن سيدة الغناء العربي كوكب الشرق أم كلثوم غنتها في حينها في تلحين الموسيقار العظيم رياض السنباطي.', uz: 'U «Nahj ul-Burda» deb ataladi; bu qasida hanuzgacha misrliklar va barcha arablarning tilida, chunki arab qo‘shiqchiligining malikasi, «Sharq yulduzi» Umm Kulsum o‘z vaqtida uni buyuk bastakor Riyoz as-Sunbotiy bastalagan kuyda kuylagan.' },
+    { n: 'd627-19', k: 'Ulug‘bek', ar: 'أنت يا نجيب طالب مجتهد ونشيط فعلا، شكرا جزيلا لإجابتك.', uz: 'Najib, sen haqiqatan ham tirishqoq va g‘ayratli talabasan, javobing uchun katta rahmat.' },
+    // 631-mashq (100 va undan ortiq sonlar)
+    { n: '631-1', ar: 'في تلك البلدة ٣٥٧٢ بيتا.', uz: 'U shaharchada 3572 ta uy bor.' },
+    { n: '631-2', ar: 'في هذه القرية الصغيرة ٦٥٣ نسمة.', uz: 'Bu kichik qishloqda 653 kishi yashaydi.' },
+    { n: '631-3', ar: 'دخل جامعة نمنغان في هذه السنة ٧٧٥ طالبا.', uz: 'Bu yil Namangan universitetiga 775 ta talaba o‘qishga kirdi.' },
+    { n: '631-4', ar: 'بلغ عدد العمال في معمل الغزل والنسيج ٢٠٠٠ عامل و٢٠٠ عاملة.', uz: 'Yigiruv-to‘quv fabrikasidagi ishchilar soni 2000 nafar erkak va 200 nafar ayol ishchiga yetdi.' },
+    { n: '631-5', ar: 'في السنة ٣٦٥ يوما.', uz: 'Yilda 365 kun bor.' },
+    { n: '631-6', ar: 'ذهب الطلاب إلى القرية ليساعدوا الفلاحين في جني القطن وفي هذه الأيام يجني كل من الطلاب أكثر من ٢٠٠ كيلوغرام من القطن في اليوم.', uz: 'Talabalar dehqonlarga paxta terishda yordam berish uchun qishloqqa ketishdi va shu kunlarda har bir talaba kuniga 200 kilogrammdan ortiq paxta teradi.' },
+    { n: '631-7', ar: 'يسكن في جمهورية أوزبكستان حوالي ٢٤٠٠٠٠٠٠ من السكان.', uz: 'O‘zbekiston Respublikasida 24 000 000 ga yaqin aholi yashaydi.' },
+    { n: '631-8', ar: 'القاموس العربي الروسي للبروفيسور بارانوف يحتوي على أكثر من ٤٢٠٠٠ كلمة أما قاموس المنجد فهو عبارة عن حوالي ٩٠٠٠٠ كلمة.', uz: 'Professor Baranovning arabcha-ruscha lug‘ati 42 000 dan ortiq so‘zni o‘z ichiga oladi, «Al-Munjid» lug‘ati esa 90 000 ga yaqin so‘zdan iborat.' },
+    { n: '631-9', ar: 'علماء جامعة نمنغان قد ألفوا قاموسا عربيا أوزبكيا وتوجد في هذا القاموس الجديد حوالي ٥٠٠٠٠ كلمة عربية.', uz: 'Namangan universiteti olimlari arabcha-o‘zbekcha lug‘at tuzdilar, bu yangi lug‘atda 50 000 ga yaqin arabcha so‘z bor.' },
+    { n: '631-10', ar: 'عاصمة أوزبكستان طشقند كبيرة وواسعة جدا ويدخلها جوا وبرا كل يوم عشرات آلاف من الضيوف والزوار.', uz: 'O‘zbekiston poytaxti Toshkent juda katta va keng, unga har kuni havo va quruqlik yo‘li bilan o‘n minglab mehmon va ziyoratchilar keladi.' },
+    { n: '631-11', ar: 'تستلم مكتبة جامعتنا العلمية ٨٤٥٨ كتابا سنويا.', uz: 'Universitetimiz ilmiy kutubxonasi har yili 8458 ta kitob qabul qiladi.' },
+    { n: '631-12', ar: 'تحمل سيارة النقل هذه ٥٥٠٠ طنا من البضائع.', uz: 'Bu yuk mashinasi 5500 tonna yuk tashiydi.' },
+    { n: '631-13', ar: 'يساوي طول السفينة ١٠٣ أمتار أما عرضها فهو ١٤ مترا.', uz: 'Kemaning uzunligi 103 metr, eni esa 14 metr.' },
+    { n: '631-14', ar: '٣٦١٠٠٠٠٠٠ كيلومتر مربع من سطح الأرض عبارة عن الماء وهذا الجزء من الكرة الأرضية يحتوي على ١٣٠٠٠٠٠٠٠٠ كيلومتر مكعب من الماء.', uz: 'Yer yuzasining 361 000 000 kvadrat kilometri suvdan iborat va yer sharining bu qismida 1 300 000 000 kub kilometr suv bor.' },
+    { n: '631-15', ar: 'هذه الباخرة الضخمة مزودة بمحركين وقوة كل منهما ١٤٠٠ حصان.', uz: 'Bu ulkan paroxod ikkita dvigatel bilan jihozlangan, har birining quvvati 1400 ot kuchi.' },
+    { n: '631-16', ar: 'إن مصطفى الثالث السلطان العثماني كان له ٥٨٢ ابنا ولم ينجب بنتا واحدة.', uz: 'Usmonli sulton Mustafo III ning 582 ta o‘g‘li bo‘lgan, birorta ham qiz ko‘rmagan.' },
+    { n: '631-18', ar: 'مساحة المصنع كانت ٤٠٥٥ مترا مربعا في البداية وبعد مرور ٣ سنوات أصبحت ٩٢٤٠٠ متر مربع.', uz: 'Zavodning maydoni boshida 4055 kvadrat metr edi, 3 yil o‘tgach 92 400 kvadrat metrga yetdi.' },
+    // 632-mashq (o‘zbekchadan arabchaga — arabchasini dastur yozgan)
+    { n: '632-1', t: 1, ar: 'مهد عمال الطرق في سنة واحدة ثلاثة آلاف وأربعمائة كيلومتر من الطرق المعبدة.', uz: 'Yo‘lsozlar bir yilda uch ming to‘rt yuz kilometr asfalt yo‘l yotqizdilar.' },
+    { n: '632-2', t: 1, ar: 'يبلغ متوسط وزن الطائرة أربعة آلاف وخمسمائة طن.', uz: 'Samolyotning o‘rtacha vazni to‘rt ming besh yuz tonna keladi.' },
+    { n: '632-5', t: 1, ar: 'في الساعة الواحدة ثلاثة آلاف وستمائة ثانية.', uz: 'Bir soatda uch ming olti yuz sekund bor.' },
+    { n: '632-6', t: 1, ar: 'تعرفون الآن كثيرا من القواعد النحوية للغة العربية وحوالي ستمائة وخمسين كلمة عربية.', uz: 'Sizlar hozir arab tilining ko‘pgina grammatik qoidalarini va taxminan olti yuz ellikta arabcha so‘z bilasizlar.' },
+    { n: '632-7', t: 1, ar: 'مضى على بناء منارة كلان في بخارى أكثر من ألف سنة.', uz: 'Buxorodagi Minorayi kalonning qurilganiga ming yildan oshdi.' },
+    { n: '632-8', t: 1, ar: 'يبلغ عدد سكان الأرض في هذه السنة ستة مليارات.', uz: 'Bu yil yer yuzidagi aholi soni olti milliardga yetadi.' },
+    { n: '632-9', t: 1, ar: 'مساحة قارة إفريقيا ثلاثون مليونا وثلاثمائة ألف كيلومتر مربع.', uz: 'Afrika qit’asining maydoni o‘ttiz million uch yuz ming kvadrat kilometrdir.' },
+    { n: '632-10', t: 1, ar: 'عاش جدي مائة وإحدى عشرة سنة وتوفي قبل سنتين.', uz: 'Bobom bir yuz o‘n bir yil yashadilar va bundan ikki yil oldin vafot etdilar.' },
+    { n: '632-11', t: 1, ar: 'ولد الشاعر والمفكر الأوزبكي العظيم عليشير نوائي في مدينة هرات قبل خمسمائة وثمان وخمسين سنة.', uz: 'Buyuk o‘zbek shoiri va mutafakkiri Alisher Navoiy bundan besh yuz ellik sakkiz yil ilgari Hirot shahrida tug‘ilgan.' },
+    { n: '632-12', t: 1, ar: 'تطير الطائرات الحديثة للطيران المدني الآن على ارتفاع تسعة آلاف أو عشرة آلاف متر.', uz: 'Fuqaro aviatsiyasiga qarashli zamonaviy samolyotlar hozir to‘qqiz ming, o‘n ming metr balandlikda uchadi.' },
+    { n: '632-13', t: 1, ar: 'المسافة بين طشقند ونمنغان حوالي ثلاثمائة كيلومتر.', uz: 'Toshkent va Namangan o‘rtasidagi masofa taxminan uch yuz kilometrdir.' },
+    { n: '632-16', t: 1, ar: 'انتقل عمال مصنع تكرير القطن خلال السنوات الثلاث الأخيرة إلى مائتين واثنتي عشرة شقة جديدة.', uz: 'So‘nggi uch yil ichida paxtani qayta ishlash zavodining xizmatchilari ikki yuz o‘n ikkita yangi kvartiraga ko‘chib o‘tdilar.' },
+    // 635-mashq (kasr sonlar, foiz)
+    { n: '635-1', ar: 'تبلغ مساحة العراق ٤٣٨ ألف كيلومتر مربع.', uz: 'Iroqning maydoni 438 ming kvadrat kilometrga teng.' },
+    { n: '635-2', ar: 'يتكون الشعب العراقي من قوميات مختلفة: عربية وكردية وفارسية وتركية.', uz: 'Iroq xalqi turli millatlardan iborat: arab, kurd, fors va turk.' },
+    { n: '635-2b', ar: 'فيؤلف العرب ٧٨ ٪ والكرد ١٧ ٪ والفرس ٣,٧٥ ٪ والترك ٢,٢٥ ٪.', uz: 'Arablar 78 %, kurdlar 17 %, forslar 3,75 % va turklar 2,25 % ni tashkil etadi.' },
+    { n: '635-3', ar: 'يبلغ طول نهر الفرات ٢٣٥٠ كيلومترا أما طول نهر دجلة فيبلغ ١٨٠٠ كيلومتر.', uz: 'Furot daryosining uzunligi 2350 kilometr, Dajla daryosining uzunligi esa 1800 kilometr.' },
+    { n: '635-4', ar: 'خرجت السفن من الخليج واحدة واحدة وأبحرت في اتجاه الشمال.', uz: 'Kemalar ko‘rfazdan birin-ketin chiqib, shimol tomonga suzib ketdi.' },
+    { n: '635-5', ar: 'رقصت الطالبة هذا الرقص ثلاث مرات.', uz: 'Talaba qiz bu raqsni uch marta ijro etdi.' },
+    { n: '635-6', ar: 'يشكل المثقفون ٢/٣ نواب المجلس العالي في أوزبكستان.', uz: 'O‘zbekistonda Oliy Majlis deputatlarining 2/3 qismini ziyolilar tashkil etadi.' },
+    { n: '635-7', ar: 'أكثر من ٣٠ ٪ من النواب يعملون في الإنتاج الصناعي والزراعي في الجمهورية.', uz: 'Deputatlarning 30 % dan ortig‘i respublikadagi sanoat va qishloq xo‘jaligi ishlab chiqarishida ishlaydi.' },
+    { n: '635-8', ar: '٣٤,٥١ ٪ من هيئة تدريس جامعتنا نساء.', uz: 'Universitetimiz professor-o‘qituvchilarining 34,51 % i ayollardir.' },
+    { n: '635-9', ar: 'فقد تكاثر الإنتاج العام خلال السنتين الأخيرتين ١١,٦ ٪ مقابل ٩,٤ ٪ المحددة في الخطة.', uz: 'So‘nggi ikki yil ichida umumiy ishlab chiqarish rejada belgilangan 9,4 % o‘rniga 11,6 % ga o‘sdi.' },
+    { n: '635-10', ar: 'أما الدخل الوطني فتكاثر ١٤,٥ ٪ مقابل ٧,٨ ٪ المقررة بالخطة.', uz: 'Milliy daromad esa rejada belgilangan 7,8 % o‘rniga 14,5 % ga o‘sdi.' },
+    { n: '635-11', ar: 'جاء المندوبون خماس ومخمس وعادوا سداس ومسدس.', uz: 'Vakillar beshtadan-beshtadan kelishdi va oltitadan-oltitadan qaytishdi.' },
+    { n: '635-12', ar: 'الاسم ثلاثي ورباعي وخماسي أما الفعل فهو ثلاثي ورباعي فقط.', uz: 'Ot uch, to‘rt va besh o‘zakli bo‘ladi, fe’l esa faqat uch va to‘rt o‘zakli bo‘ladi.' },
+    { n: '635-13', ar: 'أيها المستمعون الكرام يمكنكم أن تستمعوا إلى برامجنا على ذبذبتين قدرهما ١٢,٨ ميغاهيرتز و ١٨,٥ ميغاهيرتز يوميا.', uz: 'Hurmatli tinglovchilar, eshittirishlarimizni har kuni 12,8 megagers va 18,5 megagerslik ikki chastotada tinglashingiz mumkin.' },
+    { n: '635-14', ar: 'مساحة محافظة أندجان ٤,٣ آلاف كيلومتر مربع، وهي إحدى من المحافظات المتطورة في أوزبكستان.', uz: 'Andijon viloyatining maydoni 4,3 ming kvadrat kilometr, u O‘zbekistonning rivojlangan viloyatlaridan biri.' },
+    { n: '635-15', ar: '٤٥٧,٣ ألف هيكتار من أرض أندجان صالحة للزراعة.', uz: 'Andijon yerining 457,3 ming gektari dehqonchilikka yaroqli.' },
+    // 638-mashq (suhbat: Farg‘oniy va nilometr)
+    { n: 'd638-1', k: 'Husniy', ar: 'يا أخي مصطفى، هل قرأت اليوم المقالة في جريدة الأهرام عن مقياس النيل؟', uz: 'Mustafo birodar, bugun «Al-Ahrom» gazetasida nilometr haqidagi maqolani o‘qidingmi?' },
+    { n: 'd638-2', k: 'Ja’far', ar: 'لا، يا حسني، أنا لا أقرأ جريدة الأهرام كالعادة ولم أقرأ هذه المقالة. قل لي من فضلك في أي عدد نشرت هذه المقالة؟', uz: 'Yo‘q, Husniy, men odatda «Al-Ahrom» gazetasini o‘qimayman va bu maqolani o‘qimadim. Iltimos, ayt-chi, bu maqola qaysi sonda chop etilgan?' },
+    { n: 'd638-3', k: 'Husniy', ar: 'نشرت هذه المقالة في عددها من ٢٥ سبتمبر (أيلول) سنة ١٩٩٨م.', uz: 'Bu maqola uning 1998-yil 25-sentabrdagi sonida chop etilgan.' },
+    { n: 'd638-4', k: 'Ja’far', ar: 'ماذا قيل فيها عن مقياس النيل؟', uz: 'Unda nilometr haqida nima deyilgan?' },
+    { n: 'd638-5', k: 'Husniy', ar: 'قيل إن مقياس النيل هذا بني منذ حوالي ألف سنة.', uz: 'Bu nilometr taxminan ming yil oldin qurilgani aytilgan.' },
+    { n: 'd638-6', k: 'Ja’far', ar: 'ومن قام ببنائه؟', uz: 'Uni kim qurgan?' },
+    { n: 'd638-7', k: 'Husniy', ar: 'قامت ببنائه مجموعة من العلماء المشهورين في حينه بقيادة العالم الفلكي أحمد الفرغاني.', uz: 'Uni o‘z davrining mashhur olimlaridan iborat bir guruh astronom olim Ahmad al-Farg‘oniy rahbarligida qurgan.' },
+    { n: 'd638-8', k: 'Ja’far', ar: 'ومن هو أحمد الفرغاني؟', uz: 'Ahmad al-Farg‘oniy kim?' },
+    { n: 'd638-9', k: 'Husniy', ar: 'أحمد الفرغاني هو عالم من علماء آسيا الوسطى، ولد الفرغاني كما تشير إلى هذا نسبته الفرغاني في وادي فرغانة ونشأ فيه ثم ذهب إلى بغداد وانضم إلى علمائها المشهورين.', uz: 'Ahmad al-Farg‘oniy Markaziy Osiyo olimlaridan biri; nisbasi «al-Farg‘oniy» ko‘rsatib turganidek, u Farg‘ona vodiysida tug‘ilib, o‘sha yerda voyaga yetgan, so‘ng Bag‘dodga borib, uning mashhur olimlariga qo‘shilgan.' },
+    { n: 'd638-10', k: 'Ja’far', ar: 'يبدو من كلامك أن هذه المقالة ممتعة ولا بد من أن أقرأها. هل عندك نسخة من عددها هذا؟', uz: 'Gapingdan bu maqola qiziqarli ekani ko‘rinib turibdi, uni albatta o‘qishim kerak. Sende uning shu sonidan bir nusxa bormi?' },
+    { n: 'd638-11', k: 'Husniy', ar: 'نعم، عندي نسخة وسأعطيك إياها في الوقت المناسب إن شاء الله.', uz: 'Ha, menda bir nusxa bor, inshoalloh, qulay vaqtda uni senga beraman.' },
+    { n: 'd638-12', k: 'Ja’far', ar: 'شكرا يا عزيزي حسني. أيومية جريدة الأهرام أم أسبوعية؟', uz: 'Rahmat, azizim Husniy. «Al-Ahrom» gazetasi kundalikmi yoki haftalikmi?' },
+    { n: 'd638-13', k: 'Husniy', ar: 'إنها جريدة يومية.', uz: 'U kundalik gazeta.' },
+    { n: 'd638-14', k: 'Ja’far', ar: 'وأين يقع وادي فرغانة؟', uz: 'Farg‘ona vodiysi qayerda joylashgan?' },
+    { n: 'd638-15', k: 'Husniy', ar: 'يقع وادي فرغانة في جمهورية أوزبكستان وهو مشهور جدا بأراضيه الخصبة ومناخه المعتدل وأهاليه الأسخياء.', uz: 'Farg‘ona vodiysi O‘zbekiston Respublikasida joylashgan, u unumdor yerlari, mo‘tadil iqlimi va saxiy aholisi bilan juda mashhur.' },
+    { n: 'd638-16', k: 'Ja’far', ar: 'شكرا جزيلا لهذه المعلومات يا صديقي حسني.', uz: 'Bu ma’lumotlar uchun katta rahmat, do‘stim Husniy.' },
+    // 641-mashq (tartib sonlar)
+    { n: '641-1', ar: 'هذه الفكرة أنست نفيسة بالتالي مرضها وحزنها وأعادت إليها أمل الفتاة في الثامنة عشرة من العمر.', uz: 'Bu fikr natijada Nafisaga kasalligini va qayg‘usini unuttirdi hamda unga o‘n sakkiz yoshli qizning umidini qaytardi.' },
+    { n: '641-2', ar: 'يعمل أبونا مدرسا في معهد الطب الثاني منذ عشر سنوات.', uz: 'Otamiz o‘n yildan beri Ikkinchi tibbiyot institutida o‘qituvchi bo‘lib ishlaydi.' },
+    { n: '641-3', ar: 'تتعلم أختي الكبيرة في الصف الرابع من جامعة الدراسات الشرقية بطشقند.', uz: 'Opam Toshkent davlat sharqshunoslik universitetining to‘rtinchi kursida o‘qiydi.' },
+    { n: '641-4', ar: 'الدرس الحادي عشر أكثر صعوبة في هذا الكتاب المدرسي.', uz: 'O‘n birinchi dars bu darslikdagi eng qiyin dars.' },
+    { n: '641-5', ar: 'طلاب القسم العربي الآن في غرفة الدرس الثالثة والثلاثين.', uz: 'Arab bo‘limi talabalari hozir o‘ttiz uchinchi dars xonasida.' },
+    { n: '641-6', ar: 'في الصفحة الحادية والعشرين يمكنكم أن تروا صورة جميلة من مناظر أوزبكستان.', uz: 'Yigirma birinchi betda O‘zbekiston manzaralaridan birining chiroyli suratini ko‘rishingiz mumkin.' },
+    { n: '641-7', ar: 'يسكن أخي مع أسرته في البيت السادس والسبعين من هذا الشارع.', uz: 'Akam oilasi bilan shu ko‘chaning yetmish oltinchi uyida yashaydi.' },
+    { n: '641-8', ar: 'في التمرين الثاني عشر أمثال كثيرة للجمل الفعلية والاسمية.', uz: 'O‘n ikkinchi mashqda fe’l va ot kesimli gaplarga ko‘plab misollar bor.' },
+    { n: '641-9', ar: 'الجماعة المائة والسادسة والعشرون مستعدة للمشاركة في المباراة.', uz: 'Bir yuz yigirma oltinchi guruh musobaqada qatnashishga tayyor.' },
+    { n: '641-10', ar: 'بعد الشهر يحتفل الشعب الأوزبكي الذكرى الثمانمئة لشاعره وبطله العظيم جلال الدين منكبرتي.', uz: 'Bir oydan keyin o‘zbek xalqi o‘zining buyuk shoiri va qahramoni Jaloliddin Manguberdining sakkiz yuz yillik yubileyini nishonlaydi.' },
+    { n: '641-11', ar: 'افتحوا الصفحة المئة والحادية والخمسين واقرؤوا النص فيها.', uz: 'Bir yuz ellik birinchi betni ochinglar va undagi matnni o‘qinglar.' },
+    { n: '641-12', ar: 'يجب علينا أن نقف في الكيلومتر الستمائة والعاشر لكي نستريح قليلا.', uz: 'Biroz dam olish uchun olti yuz o‘ninchi kilometrda to‘xtashimiz kerak.' },
+    { n: '641-13', ar: 'الدرس الرابع والثلاثون سهل وأما الدرس الخامس والثلاثون فليس بسهل.', uz: 'O‘ttiz to‘rtinchi dars oson, o‘ttiz beshinchi dars esa oson emas.' },
+    { n: '641-14', ar: 'يسكن هذا العامل النشيط في الطابق الثامن من هذه البناية.', uz: 'Bu g‘ayratli ishchi shu binoning sakkizinchi qavatida yashaydi.' },
+    { n: '641-15', ar: 'تزوجت أختي الكبيرة في التاسعة عشرة من عمرها ولها الآن سبعة من الأولاد.', uz: 'Opam o‘n to‘qqiz yoshida turmushga chiqdi, hozir uning yettita farzandi bor.' },
+    // 642-mashq (o‘zbekchadan arabchaga — arabchasini dastur yozgan)
+    { n: '642-1', t: 1, ar: 'في نص الدرس الثاني والعشرين ست وثلاثون كلمة جديدة.', uz: 'Yigirma ikkinchi darsning matnida o‘ttiz oltita yangi so‘z mavjud.' },
+    { n: '642-2', t: 1, ar: 'يجب عليكم أن تنقلوا نصوص الدرسين السادس عشر والسابع عشر من هذا الكتاب المدرسي إلى دفاتركم.', uz: 'Sizlar bu darslikning o‘n oltinchi va o‘n yettinchi darsi matnlarini daftaringizga ko‘chirib yozishingiz kerak.' },
+    { n: '642-3', t: 1, ar: 'يسكن صديقي مع أسرته في الشقة الثامنة والثمانين في الطابق التاسع.', uz: 'O‘rtog‘im o‘z oilasi bilan to‘qqizinchi qavatda sakson sakkizinchi kvartirada yashaydi.' },
+    { n: '642-4', t: 1, ar: 'بلغت الآن الثالثة والعشرين من عمري.', uz: 'Men hozir yigirma uch yoshga kirdim.' },
+    { n: '642-5', t: 1, ar: 'في الطابق الثالث من هذا الفندق مطعم ضخم، وفي الطابق السابع شرفة واسعة.', uz: 'Bu mehmonxonaning uchinchi qavatida ulkan restoran bor, yettinchi qavatida esa keng balkon joylashgan.' },
+    { n: '642-6', t: 1, ar: 'كانت غرفتي في الطابق السادس من الفندق.', uz: 'Mening xonam mehmonxonaning oltinchi qavatida edi.' },
+    { n: '642-7', t: 1, ar: 'كان لي خمسة أولاد وأنت صرت سادسهم.', uz: 'Mening beshta farzandim bor edi, sen esa oltinchisi bo‘lding.' },
+    { n: '642-8', t: 1, ar: 'بعد أن ساروا ثلاثة أو أربعة كيلومترات تناولوا الفطور في الكيلومتر المائة والسابع والثمانين.', uz: 'Ular uch-to‘rt kilometr yo‘l yurganlaridan keyin bir yuz sakson yettinchi kilometrda nonushta qilishdi.' },
+    { n: '642-9', t: 1, ar: 'يجب علينا أن نقوم بالتمرين الرابع في الصفحة المائتين والخامسة والعشرين.', uz: 'Ikki yuz yigirma beshinchi betdagi to‘rtinchi mashqni bajarishimiz kerak.' },
+    { n: '642-10', t: 1, ar: 'تدرس أختي الصغرى في الصف الرابع من المدرسة الابتدائية.', uz: 'Kenja singlim boshlang‘ich maktabning to‘rtinchi sinfida o‘qiydi.' },
+    { n: '642-11', t: 1, ar: 'تعلمت في المدرسة الثانوية الأربعين في مدينة نمنغان.', uz: 'Men Namangan shahridagi qirqinchi o‘rta maktabda o‘qiganman.' },
+    { n: '642-12', t: 1, ar: 'يسكن مدرس اللغة الإنجليزية في كلية اللغات العالمية مع أسرته في البيت المائة والأول في شارع عبد الله قادري.', uz: 'Jahon tillari fakultetining ingliz tili o‘qituvchisi Abdulla Qodiriy ko‘chasidagi bir yuz birinchi uyda oilasi bilan yashaydi.' },
+    { n: '642-13', t: 1, ar: 'نشرت في العدد الحادي عشر من مجلة «نجم الشرق» مقالة ممتعة لمدرس الأدب الأوزبكي.', uz: '«Sharq yulduzi» jurnalining o‘n birinchi sonida o‘zbek adabiyoti o‘qituvchisining qiziqarli maqolasi bosilib chiqdi.' },
+    { n: '642-14', t: 1, ar: 'سيصدر المجلد الثاني من الكتاب المدرسي «قواعد اللغة العربية» بعد سنة.', uz: '«Arab tili grammatikasi» darsligining ikkinchi jildi bir yildan keyin nashrdan chiqadi.' },
+    { n: '642-15', t: 1, ar: 'روضة الأطفال الخامسة والعشرون أفضل روضة في المدينة.', uz: 'Yigirma beshinchi bolalar bog‘chasi shahardagi eng namunali bog‘chadir.' },
+    // 647-mashq (vaqt, kun va yil)
+    { n: '647-1', ar: 'في يوم الأربعاء رجعنا من الجامعة في الساعة الثالثة وسبع دقائق بعد الظهر.', uz: 'Chorshanba kuni universitetdan tushdan keyin soat uchdan yetti minut o‘tganda qaytdik.' },
+    { n: '647-2', ar: 'ينهض هذا العامل من نومه في الساعة السابعة إلا ربعا ويتناول الفطور ثم يذهب إلى عمله حيث يشرع في العمل في الساعة الثامنة تماما.', uz: 'Bu ishchi soat yettiga chorak qolganda uyqudan turadi, nonushta qiladi, so‘ng ishiga boradi va u yerda soat roppa-rosa sakkizda ishga kirishadi.' },
+    { n: '647-3', ar: 'قابلت هذا الضيف المحترم في العاشر من تموز وتكلمنا معه طويلا.', uz: 'Bu hurmatli mehmon bilan 10-iyulda uchrashdim va u bilan uzoq suhbatlashdik.' },
+    { n: '647-4', ar: 'ولد والدي سنة ألف وتسعمائة وخمس وثلاثين في نمنغان.', uz: 'Otam bir ming to‘qqiz yuz o‘ttiz beshinchi yilda Namanganda tug‘ilgan.' },
+    { n: '647-5', ar: 'في الساعة الثامنة والنصف مساء وصل إلي صديقي لدراسة الكلمات العربية.', uz: 'Kechqurun soat sakkiz yarimda do‘stim arabcha so‘zlarni o‘rganish uchun oldimga keldi.' },
+    { n: '647-6', ar: 'ابتدأت الحرب العالمية الثانية في سنة ألف وتسعمائة وتسع وثلاثين.', uz: 'Ikkinchi jahon urushi bir ming to‘qqiz yuz o‘ttiz to‘qqizinchi yilda boshlangan.' },
+    { n: '647-7', ar: 'أما الحرب العالمية الأولى فابتدأت عام ألف وتسعمائة وأربعة عشر.', uz: 'Birinchi jahon urushi esa bir ming to‘qqiz yuz o‘n to‘rtinchi yilda boshlangan.' },
+    { n: '647-8', ar: 'نزل الثلج لأول مرة في هذه السنة في يوم الجمعة الماضية.', uz: 'Bu yil birinchi qor o‘tgan juma kuni yog‘di.' },
+    { n: '647-9', ar: 'الدكاكين مفتوحة كل يوم من الساعة العاشرة والنصف صباحا إلى التاسعة مساء.', uz: 'Do‘konlar har kuni ertalab soat o‘n yarimdan kechqurun soat to‘qqizgacha ochiq.' },
+    { n: '647-10', ar: 'الساعة الآن الثانية عشرة إلا اثنتي عشرة دقيقة.', uz: 'Hozir soat o‘n ikkiga o‘n ikki daqiqa qoldi.' },
+    { n: '647-11', ar: 'أنشئت جامعة القاهرة عام ألف وتسعمائة وثمانية وأما جامعة الإسكندرية فتم إنشاؤها سنة ألف وتسعمائة واثنتين وأربعين.', uz: 'Qohira universiteti bir ming to‘qqiz yuz sakkizinchi yilda tashkil etilgan, Iskandariya universiteti esa bir ming to‘qqiz yuz qirq ikkinchi yilda tashkil topgan.' },
+    { n: '647-12', ar: 'سافرت إلى مصر لأول مرة سنة ألف وتسعمائة وسبع وستين وخلال عام ألف وتسعمائة وسبعة وستين وألف وتسعمائة وثمانية وستين الدراسي درست في كلية دار العلوم بجامعة القاهرة.', uz: 'Misrga birinchi marta bir ming to‘qqiz yuz oltmish yettinchi yilda bordim va 1967–1968-o‘quv yili davomida Qohira universitetining Dor ul-ulum fakultetida o‘qidim.' },
+    // 648-mashq (sanalar)
+    { n: '648-1', ar: 'حصلت جمهورية أوزبكستان على استقلالها (١٩٩١/٩/١).', uz: 'O‘zbekiston Respublikasi o‘z mustaqilligiga (1991-yil 1-sentabrda) erishdi.' },
+    { n: '648-2', ar: 'اتخذ المجلس العالي لأوزبكستان دستور الجمهورية في (١٩٩٢/١٢/٨).', uz: 'O‘zbekiston Oliy Majlisi respublika Konstitutsiyasini (1992-yil 8-dekabrda) qabul qildi.' },
+    { n: '648-3', ar: 'في كل سنة يبتدئ العام الدراسي الجديد من (٩/١).', uz: 'Har yili yangi o‘quv yili (1-sentabrdan) boshlanadi.' },
+    { n: '648-4', ar: 'تزلزلت أرض طشقند في (١٩٦٦/٤/٢٦) في الساعة ٥,٢٣ صباحا.', uz: 'Toshkentda (1966-yil 26-aprelda) ertalab soat 5 dan 23 daqiqa o‘tganda zilzila bo‘ldi.' },
+    { n: '648-6', ar: 'أنا مولود سنة ١٩٤٥م.', uz: 'Men 1945-yilda tug‘ilganman.' },
+    { n: '648-7', ar: 'من سنة ١٩٨٥ إلى سنة ١٩٨٧ اشتغلت مدرسا ومترجما في جامعة عدن بجمهورية اليمن الديموقراطية الشعبية.', uz: '1985-yildan 1987-yilgacha Yaman Xalq Demokratik Respublikasidagi Adan universitetida o‘qituvchi va tarjimon bo‘lib ishladim.' },
+    { n: '648-8', ar: 'دخلت أنا الكلية الشرقية بجامعة طشقند في سنة ١٩٦٣ وبعد ٥ سنوات أي في سنة ١٩٦٨ تخرجت منها.', uz: 'Men Toshkent universitetining sharq fakultetiga 1963-yilda kirdim va 5 yildan keyin, ya’ni 1968-yilda uni bitirdim.' },
+    { n: '648-9', ar: 'ولد ابني الكبير في ١٩٧٢/١٠/١٦م.', uz: 'Katta o‘g‘lim 1972-yil 16-oktabrda tug‘ilgan.' },
+    { n: '648-10', ar: 'اتفقنا مع صديقي على الالتقاء يوم ١٩٩٩/١١/٢٠ في الساعة ٢,٤٨ ظهرا.', uz: 'Do‘stim bilan 1999-yil 20-noyabr kuni kunduzi soat 2 dan 48 daqiqa o‘tganda uchrashishga kelishdik.' },
+    { n: '648-11', ar: 'القاهرة أكبر المدن الصحراوية ومساحتها ٤١٤ كيلومترا مربعا وعدد سكانها أكثر من ١١ مليون نسمة حسب التعداد الأخير.', uz: 'Qohira cho‘l shaharlarining eng kattasi, maydoni 414 kvadrat kilometr, oxirgi ro‘yxatga ko‘ra aholisi 11 million kishidan ortiq.' },
+    { n: '648-12', ar: 'توفي مستعرب القرن العشرين العظيم كراتشكوفسكي في عام ١٩٥١.', uz: 'Yigirmanchi asrning buyuk arabshunosi Krachkovskiy 1951-yilda vafot etgan.' },
+    { n: '648-13', ar: 'ابتدأت دراسة اللغة العربية في روسيا الاتحادية سنة ١٨١٨ في مدينة بطرسبرغ.', uz: 'Rossiya Federatsiyasida arab tilini o‘rganish 1818-yilda Peterburg shahrida boshlangan.' },
+    { n: '648-14', ar: 'طبقا لقرار رئيس مجلس الوزراء (رقم ١٨٦ من تاريخ ١٩٩١/٨/١٥) تم تأسيس جامعة الدراسات الشرقية بطشقند.', uz: 'Vazirlar Mahkamasi raisining qaroriga (1991-yil 15-avgustdagi 186-son) asosan Toshkent davlat sharqshunoslik universiteti tashkil etildi.' },
+    { n: '648-15', ar: 'بنى الخديوي إسماعيل دار الأوبرا في مصر سنة ١٨٦٩ لكي يحتفل فيها بافتتاح قناة السويس.', uz: 'Xidiv Ismoil Suvaysh kanalining ochilishini nishonlash uchun 1869-yilda Misrda opera teatrini qurdirdi.' },
+    // Yigirma uchinchi matn: إفريقيا من الوجهة الطبيعية
+    { n: 'm23-1', ar: 'إفريقيا مدمجة متضامة في الشكل، ليس لها بحار داخلية فيها ولا أشباه جزر.', uz: 'Afrika shakl jihatidan yaxlit va ixcham, unda ichki dengizlar ham, yarimorollar ham yo‘q.' },
+    { n: 'm23-2', ar: 'توجد بعض الجزر القليلة حول الساحل ولكنها تمثل نسبة ٢ في المائة فقط من مساحة إفريقيا الكلية.', uz: 'Qirg‘oq atrofida bir nechta orollar bor, lekin ular Afrika umumiy maydonining atigi 2 foizini tashkil etadi.' },
+    { n: 'm23-3', ar: 'يبلغ طول الخط الساحلي لإفريقيا حوالي ١٩٠٠٠ ميل، بينما يبلغ طول هذا الخط في أوربا ومساحتها تبلغ ثلث مساحة إفريقيا فقط ٢٤٠٠٠ ميل تقريبا.', uz: 'Afrika qirg‘oq chizig‘ining uzunligi taxminan 19 000 milya, holbuki maydoni Afrika maydonining atigi uchdan biriga teng Yevropada bu chiziqning uzunligi taxminan 24 000 milya.' }
   ]
 };
 
@@ -555,6 +768,7 @@ const GAPLAR = window.GAPLAR = {
 const HARAKAT = /[ً-ْٰـ]/g;
 const TINISH = /[.,،:؛؟!«»"()…–—-]/g;
 const norm = w => w.replace(HARAKAT, '').replace(TINISH, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+const RAQAM = /[0-9٠-٩]/;                                     // raqamli so'zlar (١٩٦٦, ٣,٧٥) bo'sh joy/variant bo'lmaydi
 const soz = w => w.replace(TINISH, '');                       // tinish belgilarisiz so'z
 const sozlar = ar => ar.split(/\s+/).map(soz).filter(Boolean);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -568,7 +782,8 @@ const NOMLAR = new Set(['سمرقند', 'طشقند', 'بطشقند', 'عليش�
   'نيويورك', 'طوكيو', 'توت', 'عنخ', 'امون', 'راسترلي', 'الارميتاج', 'احمد', 'محمود', 'سلمي', 'عباس', 'بخارا', 'خيوه', 'مستقلليك', 'سوزان',
   'نوائي', 'هرات', 'غياث', 'الدين', 'حسين', 'بايقرا', 'لبنان', 'نكسيا', 'داماس', 'ماليبو', 'اتابك', 'اسامه', 'اسكه', 'اندجان', 'دايو',
   'كوريا', 'زليخه', 'مالك', 'امينه', 'زينب', 'رحمه', 'نفيسه', 'لنفيسه', 'خيره', 'الحسين', 'القادر', 'فاطمه', 'ليلي', 'كلثوم', 'ابراهيم',
-  'نجيب', 'محفوظ', 'بغداد', 'هارون', 'البابليين', 'والاشوريين', 'العباسيين', 'البصره', 'العراق', 'دجله', 'سميره', 'مريم', 'فرنسا']);
+  'نجيب', 'محفوظ', 'بغداد', 'هارون', 'البابليين', 'والاشوريين', 'العباسيين', 'البصره', 'العراق', 'دجله', 'سميره', 'مريم', 'فرنسا',
+  'شوقي', 'اولوغبك', 'مصطفي', 'حسني', 'جعفر', 'الفرغاني', 'فرغانه', 'نمنغان', 'انكلترا', 'الجزائر', 'واسبانيا', 'اسبانيا', 'رياض', 'السنباطي', 'جلال', 'منكبرتي', 'كراتشكوفسكي', 'بطرسبرغ', 'اسماعيل', 'الخديوي', 'عدن', 'اليمن', 'الفرات', 'بارانوف', 'المنجد', 'مصر', 'السويس', 'اوربا', 'افريقيا', 'لافريقيا', 'البرتغاليون', 'بخاري', 'قادري', 'الشوقيات', 'البرده', 'قدقد', 'موز', 'تموز', 'ايلول', 'سبتمبر', 'شباط', 'فبراير', 'ام', 'كلثوم', 'الاهرام', 'النيل', 'روسيا', 'الكرد', 'والكرد', 'والفرس', 'والترك', 'تيمور', 'الاسكندريه', 'نوائي', 'هرات']);
 function lev(a, b) {
   const m = a.length, n = b.length; let p = Array.from({ length: n + 1 }, (_, j) => j);
   for (let i = 1; i <= m; i++) {
@@ -604,7 +819,7 @@ let HOVUZ = null, HOVUZ_K = null;                                // o'xshash var
 function hovuz() {
   if (HOVUZ) return HOVUZ;
   const t = new Map();
-  const qosh = w => { const k = norm(w); if (k.length >= 3 && !STOP.has(k) && !NOMLAR.has(k) && !t.has(k)) t.set(k, w); };
+  const qosh = w => { const k = norm(w); if (k.length >= 3 && !RAQAM.test(k) && !STOP.has(k) && !NOMLAR.has(k) && !t.has(k)) t.set(k, w); };
   Object.values(GAPLAR).forEach(r => r.forEach(g => sozlar(g.ar).forEach(qosh)));
   if (typeof VOCAB !== 'undefined') VOCAB.forEach(q => q.sozlar.forEach(s => {
     const w = s.ar.replace(HARAKAT, '').trim();
@@ -631,7 +846,7 @@ function nomzodlar(ar, qism) {
   if (typeof VOCAB !== 'undefined') VOCAB.filter(q => q.qism === qism).forEach(q => q.sozlar.forEach(s => lug.add(norm(s.ar))));
   const ildiz = w => norm(w).replace(/^(و|ف)/, '').replace(/^(ب|ل|ك|س)/, '').replace(/^ال/, '');
   return sozlar(ar).map((w, i) => ({ w, i, k: norm(w) }))
-    .filter(x => x.k.length >= 3 && !STOP.has(x.k) && !NOMLAR.has(x.k) && !NOMLAR.has(x.k.replace(/^[وفب]/, '')))
+    .filter(x => x.k.length >= 3 && !RAQAM.test(x.k) && !STOP.has(x.k) && !NOMLAR.has(x.k) && !NOMLAR.has(x.k.replace(/^[وفب]/, '')))
     .map(x => ({ ...x, v: (lug.has(x.k) || lug.has(ildiz(x.w)) ? 3 : 0) + (/^(ا|و|ف)?(است|يست|تست|نست|مست)/.test(x.k) ? 2 : 0) + Math.min(x.k.length, 7) / 7 }));
 }
 // «و/ف» bog'lovchisini ajratadi: «وتليفون» → ['و', 'تليفون'] (qolgani alohida so'z bo'lsa)
@@ -793,7 +1008,7 @@ function boshi() {
     <div class="fc-progress"><i style="width:${S.i / S.sv.length * 100}%"></i></div><div style="height:14px"></div>`;
 }
 // kitobdagi joyi: «529-mashq, 1-gap», «531-mashq (suhbat), 3-gap · Salim», «Yigirmanchi matn, 2-gap»
-const MATN = { 20: 'Yigirmanchi matn', 21: 'Yigirma birinchi matn', 22: 'Yigirma ikkinchi matn' };
+const MATN = { 20: 'Yigirmanchi matn', 21: 'Yigirma birinchi matn', 22: 'Yigirma ikkinchi matn', 23: 'Yigirma uchinchi matn' };
 function joyi(g) {
   let m;
   if ((m = g.n.match(/^d(\d+)-(\d+)/))) return `${m[1]}-mashq (suhbat), ${m[2]}-gap${g.k ? ' · ' + g.k : ''}`;

@@ -68,6 +68,26 @@ const rasm = async (p, n) => { if (OUT) { await p.waitForTimeout(300); await p.s
   ok('22-qism joylari: ' + m22.joy.join(' | '), JSON.stringify(m22.joy) === JSON.stringify(['587-mashq, 1-gap', '592-mashq (suhbat), 2-gap · Otabek',
     'Yigirma ikkinchi matn, 1-gap', '602-mashq, 10-gap']));
   ok(`22-qism bo‘sh joy: ${m22.bj} ta, 4 xil variant; tuzish: ${m22.tz} ta bo‘lak`, m22.bj > 150 && m22.yomon === 0 && m22.tz > 50 && m22.tzOk);
+  const m23 = await p.evaluate(() => {
+    const I = window.auGaplarIch, r = GAPLAR[23] || [];
+    const nlar = r.map(g => g.n);
+    const bj = I.savollar(23, 'boshjoy', 0), tz = I.savollar(23, 'tuzish', 0), tr = I.savollar(23, 'tarjima', 0);
+    const joy = ['617-1', 'd627-2', 'd638-1', 'm23-1', '619-1'].map(n => I.joyi(r.find(g => g.n === n)));
+    return { joy, son: r.length, uzsiz: r.filter(g => !g.uz).length, takror: nlar.length - new Set(nlar).size,
+      bj: bj.length, yomon: bj.filter(q => new Set(q.var.map(I.norm)).size !== 4 || !q.var.includes(q.javob)).length,
+      tr: tr.length, trYomon: tr.filter(q => new Set(q.var.map(I.norm)).size !== 4 || !q.var.includes(q.javob)).length,
+      tz: tz.length, tzOk: tz.every(q => q.tok.length >= 3 && q.tok.length <= 10), vocab: VOCAB.some(q => q.qism === 23) };
+  });
+  ok(`23-qism: ${m23.son} ta gap, hammasi tarjimali, raqamlari takrorlanmaydi`, m23.son > 150 && m23.uzsiz === 0 && m23.takror === 0);
+  ok('23-qism joylari: ' + m23.joy.join(' | '), JSON.stringify(m23.joy) === JSON.stringify(['617-mashq, 1-gap', '627-mashq (suhbat), 2-gap · Najib',
+    '638-mashq (suhbat), 1-gap · Husniy', 'Yigirma uchinchi matn, 1-gap', '619-mashq, 1-gap (o‘zbekchadan arabchaga)']));
+  ok(`23-qism bo‘sh joy: ${m23.bj} ta (yomon ${m23.yomon}), 4 xil variant; tarjima: ${m23.tr} ta (yomon ${m23.trYomon}); tuzish: ${m23.tz} ta bo‘lak`,
+    m23.bj > 150 && m23.yomon === 0 && m23.tr > 100 && m23.trYomon === 0 && m23.tz > 50 && m23.tzOk);
+  if (m23.vocab) {
+    await p.evaluate(() => openQism(VOCAB.findIndex(q => q.qism === 23)));
+    await p.waitForSelector('#qism.active');
+    ok('23-qismda «💬 Gaplar» tugmasi bor', await p.isVisible('#qGapBtn'));
+  } else ok('VOCAB da 23-qism bor', false);
   if (m22.vocab) {
     await p.evaluate(() => openQism(VOCAB.findIndex(q => q.qism === 22)));
     await p.waitForSelector('#qism.active');
